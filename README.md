@@ -1,5 +1,7 @@
 # Gressia Birthday Wonderland
 
+> **Update correction:** tanggal perayaan sudah disesuaikan menjadi 4 Desember 2026 (tanggal lahir 4 Desember 2010). Cabang perbaikan `fix/birthday-gress-dec-04` berisi perbaikan game balon, audio saat halaman ditinggalkan, 16 lilin, ilustrasi Natal, teks keluarga, ayat TB, dan kartu berbagi gambar. Build untuk cabang ini masih harus diverifikasi sebelum digabung ke `main`.
+
 An interactive birthday site made for **Indriana Mika Gressia Siagian** — a soft, gummy, matcha-green little world with a 3D cake, a memory garden, a balloon game, Christmas blessings, a sealed letter, and a finale.
 
 Built with React 18, Vite 5, Tailwind CSS 3.4, Motion, React Three Fiber, and `canvas-confetti`. There is no backend and no tracking.

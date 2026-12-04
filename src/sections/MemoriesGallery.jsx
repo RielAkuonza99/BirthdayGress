@@ -79,11 +79,11 @@ export default function MemoriesGallery() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
             <span className="chip">
               <Camera size={13} />
-              16 little frames
+              16 bingkai kenangan
             </span>
             <span className="chip">
               <Maximize2 size={13} />
-              Tap to open
+              Tekan untuk membuka
             </span>
           </div>
         </Reveal>
@@ -100,7 +100,7 @@ export default function MemoriesGallery() {
                 <button
                   type="button"
                   onClick={() => open(index)}
-                  aria-label={`Open memory ${index + 1}: ${photo.alt}`}
+                  aria-label={`Buka kenangan ${index + 1}: ${photo.alt}`}
                   className={`group relative h-full w-full overflow-hidden rounded-[1.4rem] bg-pistachio/40 text-left shadow-soft ring-1 ring-forest/10 transition duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:-translate-y-0.5 ${
                     featured ? 'rounded-[1.8rem]' : ''
                   }`}
@@ -115,7 +115,7 @@ export default function MemoriesGallery() {
                         {photo.caption}
                       </span>
                       <span className="mt-0.5 block font-label text-[0.6rem] uppercase tracking-[0.16em] text-cream/70">
-                        Memory {String(index + 1).padStart(2, '0')}
+                        Kenangan {String(index + 1).padStart(2, '0')}
                       </span>
                     </span>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cream/20 text-cream backdrop-blur-sm">
@@ -146,7 +146,7 @@ export default function MemoriesGallery() {
         onPrev={previous}
         onNext={next}
         counter={active !== null ? `${String(active + 1).padStart(2, '0')} / 16` : ''}
-        label="Memory viewer"
+        label="Penampil kenangan"
       >
         {activePhoto && (
           <div className="overflow-hidden rounded-[1.6rem] bg-milk shadow-lift">
@@ -170,7 +170,7 @@ export default function MemoriesGallery() {
               <div>
                 <p className="font-display text-lg text-forest">{activePhoto.caption}</p>
                 <p className="mt-0.5 font-label text-xs uppercase tracking-[0.16em] text-forest/50">
-                  Memory {String(active + 1).padStart(2, '0')} of 16
+                  Kenangan {String(active + 1).padStart(2, '0')} dari 16
                 </p>
               </div>
               <p className="max-w-xs text-sm leading-relaxed text-forest/60">{activePhoto.alt}</p>

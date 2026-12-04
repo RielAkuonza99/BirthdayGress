@@ -16,7 +16,7 @@ function PosterPlaceholder({ compact = false }) {
 
       <Star size={18} className="text-berry-deep" fill="currentColor" strokeWidth={0} />
       <p className="mt-3 font-label text-[0.6rem] uppercase tracking-[0.24em] text-forest/55">
-        14 · 12 · 2026
+        04 · 12 · 2026
       </p>
       <p className={`font-display leading-none text-forest ${compact ? 'text-6xl' : 'text-7xl sm:text-8xl'}`}>
         16

@@ -28,7 +28,7 @@ function PosterPlaceholder({ compact = false }) {
 
       <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-forest/10 px-3 py-1 font-label text-[0.58rem] uppercase tracking-[0.16em] text-forest/55">
         <Heart size={11} fill="currentColor" strokeWidth={0} />
-        Artwork slot
+        Tempat desain
       </span>
       <span className="absolute bottom-5 left-0 right-0 font-label text-[0.55rem] uppercase tracking-[0.18em] text-forest/40">
         1080 × 1350

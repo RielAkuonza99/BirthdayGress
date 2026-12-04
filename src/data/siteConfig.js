@@ -151,17 +151,17 @@ export const siteConfig = {
 
   final: {
     kicker: 'Bagian 09 · Pesta Penutup',
-    title: 'Happy 16th Birthday, Gress!',
+    title: 'Selamat Ulang Tahun ke-16, Gress!',
     message:
       'Semoga di usia 16 ini kamu makin sehat, bijak, berani, dan bahagia. Terus belajar, jaga diri, dan kejar cita-citamu pelan-pelan. Kalau ada hari yang terasa berat, jangan sungkan cerita. Abang akan selalu mendoakan dan mendukung kamu.',
     replayLabel: 'Balik ke awal',
     shareLabel: 'Bikin kartu ucapan',
-    shareTitle: 'Kartu Ulang Tahun Gress',
+    shareTitle: 'Kartu Ulang Tahun Gressia',
     shareText: 'Kartu ulang tahun buat Gress ♡',
     sharedLabel: 'Kartu ucapan siap dibagikan!',
     copiedLabel: 'Link-nya udah disalin ♡',
-    cardTitle: 'Happy 16th Birthday',
-    cardSubtitle: 'GRESSIA',
+    cardTitle: 'Selamat Ulang Tahun ke-16',
+    cardSubtitle: 'INDRIANA MIKA GRESSIA SIAGIAN',
     cardMessage:
       'Semoga langkahmu ke depan dipenuhi kesehatan, hikmat, kesempatan baik, dan keberanian untuk meraih cita-cita.',
     cardFrom: 'Dari Abang, dengan sayang ♡',

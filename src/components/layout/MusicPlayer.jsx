@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Music, Pause, Play, Volume1, Volume2, VolumeX } from 'lucide-react'
+import { ChevronDown, Musik, Pause, Play, Volume1, Volume2, VolumeX } from 'lucide-react'
 import { siteConfig } from '../../data/siteConfig'
 
 export default function MusicPlayer() {
@@ -10,7 +10,7 @@ export default function MusicPlayer() {
   const [hidden, setHidden] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 640
   )
-  const [message, setMessage] = useState('Music is off')
+  const [message, setMessage] = useState('Musik mati')
 
   useEffect(() => {
     let cancelled = false
@@ -22,11 +22,11 @@ export default function MusicPlayer() {
 
     const onPlay = () => {
       setPlaying(true)
-      setMessage('Now playing')
+      setMessage('Sedang diputar')
     }
     const onPause = () => {
       setPlaying(false)
-      setMessage('Paused')
+      setMessage('Dijeda')
     }
     const onError = () => {
       setPlaying(false)
@@ -36,6 +36,17 @@ export default function MusicPlayer() {
     audio.addEventListener('play', onPlay)
     audio.addEventListener('pause', onPause)
     audio.addEventListener('error', onError)
+
+    // Stop audio as soon as the page is backgrounded or the browser is leaving.
+    const stopForBackground = () => {
+      audio.pause()
+    }
+    const onVisibilityChange = () => {
+      if (document.visibilityState !== 'visible') stopForBackground()
+    }
+    window.addEventListener('pagehide', stopForBackground)
+    window.addEventListener('beforeunload', stopForBackground)
+    document.addEventListener('visibilitychange', onVisibilityChange)
     audio.load()
 
     // The player mounts right after the visitor taps "Enter", so this is still
@@ -55,6 +66,9 @@ export default function MusicPlayer() {
       audio.removeEventListener('play', onPlay)
       audio.removeEventListener('pause', onPause)
       audio.removeEventListener('error', onError)
+      window.removeEventListener('pagehide', stopForBackground)
+      window.removeEventListener('beforeunload', stopForBackground)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       audio.removeAttribute('src')
       audio.load()
       audioRef.current = null
@@ -85,7 +99,7 @@ export default function MusicPlayer() {
     return (
       <button
         type="button"
-        aria-label="Show music player"
+        aria-label="Tampilkan pemutar musik"
         onClick={() => setHidden(false)}
         className="btn btn-cream btn-icon fixed right-3 z-40 shadow-lift md:left-3 md:right-auto"
         style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
@@ -101,7 +115,7 @@ export default function MusicPlayer() {
   return (
     <div
       role="group"
-      aria-label="Music player"
+      aria-label="Pemutar musik"
       className="fixed right-3 z-40 flex max-w-[calc(100vw-1.5rem)] items-center gap-1.5 rounded-full border border-forest/10 bg-cream/95 p-1.5 shadow-lift backdrop-blur-sm md:left-3 md:right-auto"
       style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
     >
@@ -109,7 +123,7 @@ export default function MusicPlayer() {
         type="button"
         className="btn btn-primary btn-icon h-11 w-11 shrink-0"
         onClick={toggle}
-        aria-label={playing ? 'Pause music' : 'Play music'}
+        aria-label={playing ? 'Jeda musik' : 'Putar musik'}
         title={playing ? 'Pause music' : 'Play music'}
       >
         {playing ? <Pause size={19} /> : <Play size={19} />}
@@ -150,7 +164,7 @@ export default function MusicPlayer() {
         type="button"
         className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-forest/75 transition hover:bg-pistachio/60 hover:text-forest"
         onClick={() => setMuted((current) => !current)}
-        aria-label={muted ? 'Unmute music' : 'Mute music'}
+        aria-label={muted ? 'Nyalakan suara' : 'Matikan suara'}
         title={muted ? 'Unmute' : 'Mute'}
       >
         {muted ? <VolumeX size={19} /> : volume < 0.35 ? <Volume1 size={19} /> : <Volume2 size={19} />}
@@ -163,7 +177,7 @@ export default function MusicPlayer() {
         step="0.05"
         value={volume}
         onChange={(event) => setVolume(Number(event.target.value))}
-        aria-label="Music volume"
+        aria-label="Volume musik"
         className="w-14 accent-[#344B3B] sm:w-16"
       />
 
@@ -171,7 +185,7 @@ export default function MusicPlayer() {
         type="button"
         className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-forest/75 transition hover:bg-pistachio/60 hover:text-forest"
         onClick={() => setHidden(true)}
-        aria-label="Hide music player"
+        aria-label="Sembunyikan pemutar musik"
         title="Hide player"
       >
         <ChevronDown size={19} />

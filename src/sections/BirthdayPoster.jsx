@@ -16,19 +16,19 @@ function PosterPlaceholder({ compact = false }) {
 
       <Star size={18} className="text-berry-deep" fill="currentColor" strokeWidth={0} />
       <p className="mt-3 font-label text-[0.6rem] uppercase tracking-[0.24em] text-forest/55">
-        14 · 12 · 2026
+        04 · 12 · 2026
       </p>
       <p className={`font-display leading-none text-forest ${compact ? 'text-6xl' : 'text-7xl sm:text-8xl'}`}>
         16
       </p>
       <p className="mt-1 font-display text-2xl text-forest">Gress</p>
       <p className="mt-2 font-label text-[0.62rem] uppercase tracking-[0.2em] text-forest/60">
-        Happy Birthday
+        Selamat Ulang Tahun
       </p>
 
       <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-forest/10 px-3 py-1 font-label text-[0.58rem] uppercase tracking-[0.16em] text-forest/55">
         <Heart size={11} fill="currentColor" strokeWidth={0} />
-        Artwork slot
+        Tempat desain
       </span>
       <span className="absolute bottom-5 left-0 right-0 font-label text-[0.55rem] uppercase tracking-[0.18em] text-forest/40">
         1080 × 1350

@@ -3,6 +3,26 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Heart, Mail, Sparkles } from 'lucide-react'
 import { siteConfig } from '../data/siteConfig'
 import { burst } from '../utils/confetti'
+
+function playLetterSfx() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext
+  if (!AudioContextClass) return
+  try {
+    const context = new AudioContextClass()
+    const oscillator = context.createOscillator()
+    const gain = context.createGain()
+    oscillator.type = 'triangle'
+    oscillator.frequency.setValueAtTime(740, context.currentTime)
+    oscillator.frequency.exponentialRampToValueAtTime(420, context.currentTime + 0.18)
+    gain.gain.setValueAtTime(0.08, context.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.2)
+    oscillator.connect(gain)
+    gain.connect(context.destination)
+    oscillator.start()
+    oscillator.stop(context.currentTime + 0.21)
+    oscillator.onended = () => context.close()
+  } catch { /* sound is optional */ }
+}
 import SectionHeading from '../components/ui/SectionHeading'
 import Reveal from '../components/ui/Reveal'
 
@@ -96,7 +116,7 @@ function LetterEnvelope() {
         fontFamily="Fredoka, sans-serif"
         fontSize="21"
       >
-        For Gress ♡
+        Buat Gress ♡
       </text>
     </svg>
   )
@@ -111,6 +131,7 @@ export default function SecretLetter() {
 
   const openLetter = () => {
     setOpen(true)
+    playLetterSfx()
     burst({ y: 0.55 })
   }
 
@@ -223,7 +244,7 @@ export default function SecretLetter() {
                     </button>
                     <span className="inline-flex items-center gap-2 font-label text-xs tracking-[0.14em] text-forest/50">
                       <Heart size={14} className="text-berry-deep" fill="currentColor" strokeWidth={0} />
-                      Sealed with love
+                      Disegel dengan sayang
                     </span>
                   </div>
                 </div>
@@ -234,7 +255,7 @@ export default function SecretLetter() {
 
         <Reveal delay={0.15}>
           <p className="mx-auto mt-6 max-w-md text-center font-label text-xs leading-relaxed text-forest/50">
-            The letter stays on this device. Nothing is sent anywhere.
+            Surat ini cuma ada di perangkat kamu. Nggak dikirim ke mana-mana.
           </p>
         </Reveal>
       </div>

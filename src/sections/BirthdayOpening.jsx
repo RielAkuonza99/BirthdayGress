@@ -146,13 +146,6 @@ export default function BirthdayOpening({ onEnter }) {
               {opening.enterLabel}
               <ArrowRight size={19} />
             </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => onEnter()}
-            >
-              {opening.skipLabel}
-            </button>
           </motion.div>
         </motion.div>
 

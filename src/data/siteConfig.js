@@ -3,8 +3,8 @@ export const siteConfig = {
   recipient: {
     fullName: 'Indriana Mika Gressia Siagian',
     nickname: 'Gress',
-    birthday: '2010-12-14',
-    celebration: '2026-12-14',
+    birthday: '2010-12-04',
+    celebration: '2026-12-04',
     age: 16
   },
   tagline: 'Dunia kecil yang dibuat khusus buat kamu.',
@@ -12,20 +12,20 @@ export const siteConfig = {
 
   opening: {
     kicker: 'Dunia Kecil Buat Kamu',
-    title: 'Happy Birthday, Gressia!',
+    title: 'Selamat ulang tahun, Gressia!',
     subtitle: 'Hari ini spesial banget, karena kamu juga spesial banget.',
-    dateLabel: '14 · 12 · 2026',
+    dateLabel: '04 · 12 · 2026',
     enterLabel: 'Masuk ke Dunia Gress ♡'
   },
 
   greeting: {
     kicker: 'Bagian 02 · Sepucuk Pesan',
-    title: 'Happy Sweet Sixteen, Gress!',
+    title: 'Selamat ulang tahun ke-16, Gress!',
     intro: 'Ada amplop kecil buat kamu. Kalau udah siap, tekan segelnya ya.',
     message:
-      'Hari ini semuanya tentang kamu. Semoga tahun keenam belas ini penuh bahagia, kenangan manis, keberanian, dan berkat yang nggak ada habisnya.',
+      'Selamat ulang tahun ke-16, Gress. Semoga kamu tumbuh jadi pribadi yang kuat, baik hati, dan berani mengejar hal-hal yang kamu cita-citakan. Abang selalu dukung kamu.',
     buttonLabel: 'Ayo, buka dong ♡',
-    hidden: 'Psst... kamu adik paling manis di seluruh dunia.',
+    hidden: 'Psst... kalau suatu hari kamu lagi ragu sama diri sendiri, ingat ya: kamu punya keluarga yang selalu dukung kamu.',
     toLabel: 'Buat: Gress ♡',
     openHint: 'Ada surat kecil yang nungguin di dalam.',
     closeLabel: 'Tutup kartu',
@@ -35,10 +35,10 @@ export const siteConfig = {
 
   cake: {
     kicker: 'Bagian 03 · Kue Ulang Tahun',
-    title: 'Make a wish, Gress',
+    title: 'Buat satu harapan, Gress',
     intro:
       'Ada enam belas lilin dan satu harapan besar. Tiup pakai mikrofon atau tekan tombolnya, sama-sama boleh kok.',
-    wish: 'Make a wish, Gress! ✨',
+    wish: 'Yuk, buat satu harapan, Gress! ✨',
     privacy:
       'Mikrofon cuma dipakai di HP kamu buat dengerin suara tiupan. Nggak ada yang direkam atau dikirim.',
     tapLabel: 'Tiup pakai tombol',
@@ -86,7 +86,7 @@ export const siteConfig = {
     kicker: 'Bagian 05 · Balon Gummy',
     title: 'Pecahin balon gummy nya',
     intro:
-      'Tiga puluh detik, satu jempol, dan langit penuh balon. Pecahin sebanyak mungkin sebelum mereka kabur ke atas.',
+      'Waktumu 30 detik. Pecahin balon sebanyak mungkin sebelum semuanya terbang tinggi!',
     win: 'Kamu berhasil! Gress, kamu resmi jadi legenda balon. 🎈',
     lose: 'Balonnya kabur ke bulan. Coba sekali lagi yuk, tadi hampir banget loh. ♡',
     startLabel: 'Mulai pecahin',
@@ -111,7 +111,7 @@ export const siteConfig = {
     kicker: 'Bagian 06 · Berkat Natal',
     title: 'Malam yang tenang, hati yang penuh',
     intro:
-      'Di bawah langit yang sama, ada empat ayat buat nemenin kamu masuk tahun baru. Merry Christmas, Gress.',
+      'Di bawah langit yang sama, ada empat ayat buat nemenin kamu masuk tahun baru. Selamat Natal, Gress.',
     closing: 'Semoga terang-Nya selalu nemenin kamu sepanjang tahun.',
     sceneLabel: 'Suasana Natal bersalju dengan salib di kejauhan',
     treeLabel: 'Pohon Natal dengan lampu hangat',
@@ -130,7 +130,7 @@ export const siteConfig = {
     openAria: 'Buka segel dan baca suratnya',
     sealedWith: 'Disegel dengan sayang',
     note: 'Surat ini cuma ada di HP kamu. Nggak dikirim ke mana-mana.',
-    text: `Dear Gress,\n\nHappy 16th Birthday!\n\nSemoga kamu selalu inget betapa berharganya kamu.\n\nTerus tersenyum, terus bermimpi, dan jangan pernah berhenti jadi versi terbaik dari diri kamu sendiri.\n\nSetua apa pun kamu nanti, kamu akan selalu jadi adik kecil Abang.\n\nMakasih ya udah jadi bagian dari hidup Abang.\n\nDengan sayang,\nAbang ♡`
+    text: `Hai Gress,\n\nSelamat ulang tahun ke-16!\n\nAbang cuma mau kamu tahu kalau kamu berharga dan punya banyak hal baik di depan sana.\n\nTetap jadi Gress yang punya rasa ingin tahu, berani belajar, dan nggak gampang menyerah.\n\nKapan pun kamu butuh tempat cerita atau bantuan, Abang akan berusaha ada buat kamu.\n\nTerima kasih sudah jadi adik yang membawa banyak cerita di keluarga kita.\n\nDengan sayang,\nAbang ♡`
   },
 
   poster: {
@@ -151,21 +151,21 @@ export const siteConfig = {
 
   final: {
     kicker: 'Bagian 09 · Pesta Penutup',
-    title: 'Happy 16th Birthday, Gress!',
+    title: 'Selamat Ulang Tahun ke-16, Gress!',
     message:
-      'Semoga tahun ini lebih lembut, lebih terang, dan lebih berani dari tahun kemarin. Terus mimpi warna-warni, terus ketawa lepas, dan jangan pernah lupa kalau kamu dicintai banget.',
+      'Semoga di usia 16 ini kamu makin sehat, bijak, berani, dan bahagia. Terus belajar, jaga diri, dan kejar cita-citamu pelan-pelan. Kalau ada hari yang terasa berat, jangan sungkan cerita. Abang akan selalu mendoakan dan mendukung kamu.',
     replayLabel: 'Balik ke awal',
     shareLabel: 'Bikin kartu ucapan',
-    shareTitle: 'Kartu Ulang Tahun Gress',
+    shareTitle: 'Kartu Ulang Tahun Gressia',
     shareText: 'Kartu ulang tahun buat Gress ♡',
     sharedLabel: 'Kartu ucapan siap dibagikan!',
     copiedLabel: 'Link-nya udah disalin ♡',
-    cardTitle: 'Happy 16th Birthday',
-    cardSubtitle: 'GRESSIA',
+    cardTitle: 'Selamat Ulang Tahun ke-16',
+    cardSubtitle: 'INDRIANA MIKA GRESSIA SIAGIAN',
     cardMessage:
-      'Semoga tahun ini penuh tawa, cinta, dan mimpi yang jadi nyata. Kamu berharga, selalu.',
+      'Semoga langkahmu ke depan dipenuhi kesehatan, hikmat, kesempatan baik, dan keberanian untuk meraih cita-cita.',
     cardFrom: 'Dari Abang, dengan sayang ♡',
-    cardDate: '14 · 12 · 2026',
+    cardDate: '04 · 12 · 2026',
     generatingLabel: 'Lagi bikin kartunya…',
     randomLabel: 'Foto sorotan dipilih acak buat kamu',
     saveLabel: 'Simpan gambar',
@@ -199,7 +199,7 @@ export const siteConfig = {
     volumeLabel: 'Volume musik',
     statusOff: 'Musik lagi mati',
     statusPlaying: 'Lagi diputar',
-    statusPaused: 'Musik dijeda',
+    statusMusik dijeda: 'Musik dijeda',
     statusMissing: 'File lagunya belum ada',
     statusTap: 'Tekan putar buat mulai lagunya'
   },

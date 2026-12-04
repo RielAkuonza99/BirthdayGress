@@ -18,7 +18,7 @@ function SectionFallback({ name }) {
   return (
     <section className="section shell text-center">
       <p className="mx-auto max-w-md rounded-[2rem] border border-forest/10 bg-cream/75 p-6 font-label text-sm leading-relaxed text-forest/60">
-        This little part{name ? ` (${name})` : ''} hit a snag. Refresh the page to bring it back. ♡
+        Bagian kecil ini{name ? ` (${name})` : ''} lagi bermasalah. Muat ulang halaman buat mencobanya lagi. ♡
       </p>
     </section>
   )
@@ -36,7 +36,7 @@ function OpeningFallback({ onEnter }) {
       <div>
         <h1 className="title-lg text-forest">Happy Birthday, Gressia!</h1>
         <p className="lead mx-auto mt-3 max-w-sm">
-          A little world made just for you. Tap below to come in.
+          Dunia kecil yang dibuat khusus buat kamu. Tekan tombol di bawah buat masuk.
         </p>
         <button type="button" className="btn btn-primary mt-6" onClick={onEnter}>
           Enter Gress&apos;s World ♡
@@ -65,7 +65,7 @@ export default function App() {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:font-display focus:text-cream"
       >
-        Skip to content
+        Lewati ke isi halaman
       </a>
 
       <ErrorBoundary fallback={entered ? null : <OpeningFallback onEnter={enter} />}>

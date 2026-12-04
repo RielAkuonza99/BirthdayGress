@@ -51,7 +51,7 @@ function Candle({ x, z, color, lit, delay = 0 }) {
   })
 
   return (
-    <group position={[x, 1.38, z]}>
+    <group position={[x, 0.76, z]}>
       <mesh castShadow>
         <cylinderGeometry args={[0.085, 0.085, 0.06, 16]} />
         {material('#FFF4DC', 0.4)}
@@ -119,14 +119,20 @@ function Cake({ lit }) {
     group.current.position.y = Math.sin(clock.elapsedTime * 1.2) * 0.035
   })
 
-  const candles = [
-    ['#F5BFC1', 0],
-    ['#FFF4DC', 1],
-    ['#C9DDBB', 2],
-    ['#F5BFC1', 3],
-    ['#FFF4DC', 4],
-    ['#C9DDBB', 5]
-  ]
+  const candleColors = ['#F5BFC1', '#FFF4DC', '#C9DDBB', '#F5BFC1']
+  const candles = Array.from({ length: 16 }, (_, index) => {
+    const innerRing = index >= 10
+    const ringIndex = innerRing ? index - 10 : index
+    const ringCount = innerRing ? 6 : 10
+    const angle = (ringIndex / ringCount) * Math.PI * 2 + (innerRing ? 0.18 : 0)
+    const radius = innerRing ? 0.43 : 0.82
+    return {
+      index,
+      x: Math.cos(angle) * radius,
+      z: Math.sin(angle) * radius,
+      color: candleColors[index % candleColors.length]
+    }
+  })
 
   return (
     <group ref={group} position={[0, -0.2, 0]}>
@@ -157,19 +163,16 @@ function Cake({ lit }) {
         {material('#344B3B', 0.5)}
       </mesh>
 
-      {candles.map(([color, index]) => {
-        const angle = (index / candles.length) * Math.PI * 2
-        return (
-          <Candle
-            key={index}
-            x={Math.cos(angle) * 0.55}
-            z={Math.sin(angle) * 0.55}
-            color={color}
-            lit={lit}
-            delay={index * 0.7}
-          />
-        )
-      })}
+      {candles.map((candle) => (
+        <Candle
+          key={candle.index}
+          x={candle.x}
+          z={candle.z}
+          color={candle.color}
+          lit={lit}
+          delay={candle.index * 0.18}
+        />
+      ))}
 
       {/* macarons around the plate */}
       {Array.from({ length: 8 }, (_, index) => {

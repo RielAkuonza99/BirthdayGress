@@ -200,7 +200,7 @@ export default function BirthdayCake() {
               <div className="pointer-events-none absolute inset-0 dot-grid opacity-25" aria-hidden="true" />
               <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/60 px-3 py-1 font-label text-[0.65rem] uppercase tracking-[0.16em] text-forest/60">
                 <Sparkles size={13} />
-                16 candles
+                16 lilin
               </div>
 
               <div className="relative mx-auto aspect-square w-full max-w-lg">
@@ -249,12 +249,12 @@ export default function BirthdayCake() {
               <>
                 <button type="button" className="btn btn-primary" onClick={blowOut}>
                   <Wind size={19} />
-                  Blow out with a tap
+                  Tiup dengan tombol
                 </button>
                 {mic.status === 'listening' ? (
                   <button type="button" className="btn btn-matcha" onClick={mic.stop}>
                     <Mic size={19} />
-                    Stop listening
+                    Berhenti mendengarkan
                   </button>
                 ) : (
                   <button
@@ -264,14 +264,14 @@ export default function BirthdayCake() {
                     disabled={mic.status === 'requesting'}
                   >
                     <Mic size={19} />
-                    Blow with microphone
+                    Tiup pakai mikrofon
                   </button>
                 )}
               </>
             ) : (
               <button type="button" className="btn btn-primary" onClick={relight}>
                 <Flame size={19} />
-                Light the candles again
+                Nyalakan lilin lagi
               </button>
             )}
           </div>

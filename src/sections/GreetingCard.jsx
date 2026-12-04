@@ -6,10 +6,11 @@ import { burst } from '../utils/confetti'
 import SectionHeading from '../components/ui/SectionHeading'
 import Reveal from '../components/ui/Reveal'
 import FloatingHearts from '../components/ui/FloatingHearts'
+import { playOpen } from '../utils/sfx'
 
 function EnvelopeArt({ to }) {
   return (
-    <svg viewBox="0 0 400 300" className="h-full w-full" role="img" aria-label="A sealed envelope for Gress">
+    <svg viewBox="0 0 400 300" className="h-full w-full" role="img" aria-label="Amplop tersegel buat Gress">
       <ellipse cx="200" cy="282" rx="148" ry="13" fill="#344B3B" opacity=".13" />
       <rect
         x="18"
@@ -71,6 +72,7 @@ export default function GreetingCard() {
   const duration = reduce ? 0 : 0.55
 
   const openCard = () => {
+    playOpen()
     setOpen(true)
     burst({ y: 0.55 })
   }
@@ -100,9 +102,9 @@ export default function GreetingCard() {
             <div className="mt-6 flex flex-wrap gap-2">
               <span className="chip">
                 <Heart size={13} fill="currentColor" strokeWidth={0} />
-                Sweet sixteen
+                Enam belas tahun
               </span>
-              <span className="chip">14 · 12 · 2026</span>
+              <span className="chip">4 Desember 2026</span>
             </div>
           </Reveal>
 
@@ -136,7 +138,7 @@ export default function GreetingCard() {
                   <button
                     type="button"
                     onClick={openCard}
-                    aria-label="Open the greeting card"
+                    aria-label="Buka kartu ucapan"
                     aria-expanded={open}
                     aria-controls="greeting-card"
                     className="absolute left-1/2 top-[61%] grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-berry text-forest shadow-gummy ring-4 ring-cream/70 transition hover:scale-105 active:scale-95"
@@ -170,7 +172,7 @@ export default function GreetingCard() {
                 <div className="paper-lines pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
                 <div className="relative">
                   <div className="flex items-start justify-between gap-4">
-                    <p className="eyebrow">A note for you</p>
+                    <p className="eyebrow">{greeting.noteLabel}</p>
                     <Heart size={22} className="text-berry-deep" fill="currentColor" strokeWidth={0} />
                   </div>
 
@@ -186,7 +188,7 @@ export default function GreetingCard() {
                       {greeting.closeLabel}
                     </button>
                     <span className="font-label text-xs tracking-[0.14em] text-forest/55">
-                      — your brother
+                      {greeting.signature}
                     </span>
                   </div>
                 </div>

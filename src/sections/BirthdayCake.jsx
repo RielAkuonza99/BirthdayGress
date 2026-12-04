@@ -36,7 +36,7 @@ function Cake2D({ lit }) {
     <svg
       viewBox="0 0 240 240"
       role="img"
-      aria-label={lit ? 'Birthday cake with lit candles' : 'Birthday cake with blown-out candles'}
+      aria-label={lit ? 'Kue ulang tahun dengan lilin menyala' : 'Kue ulang tahun dengan lilin yang sudah ditiup'}
       className="mx-auto h-full max-h-80 w-full"
     >
       <defs>
@@ -115,15 +115,6 @@ function Cake2D({ lit }) {
   )
 }
 
-const statusText = {
-  idle: 'Microphone is off. The tap button always works.',
-  requesting: 'Waiting for your permission…',
-  listening: 'Listening. Blow toward your device.',
-  denied: 'Microphone permission was denied. Use the tap button instead.',
-  unsupported: 'This browser cannot use the microphone here. Use the tap button instead.',
-  error: 'No microphone could be used. Use the tap button instead.'
-}
-
 export default function BirthdayCake() {
   const { cake } = siteConfig
   const ref = useRef(null)
@@ -200,7 +191,7 @@ export default function BirthdayCake() {
               <div className="pointer-events-none absolute inset-0 dot-grid opacity-25" aria-hidden="true" />
               <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/60 px-3 py-1 font-label text-[0.65rem] uppercase tracking-[0.16em] text-forest/60">
                 <Sparkles size={13} />
-                16 candles
+                {cake.candlesLabel}
               </div>
 
               <div className="relative mx-auto aspect-square w-full max-w-lg">
@@ -249,12 +240,12 @@ export default function BirthdayCake() {
               <>
                 <button type="button" className="btn btn-primary" onClick={blowOut}>
                   <Wind size={19} />
-                  Blow out with a tap
+                  {cake.tapLabel}
                 </button>
                 {mic.status === 'listening' ? (
                   <button type="button" className="btn btn-matcha" onClick={mic.stop}>
                     <Mic size={19} />
-                    Stop listening
+                    {cake.micStop}
                   </button>
                 ) : (
                   <button
@@ -264,20 +255,20 @@ export default function BirthdayCake() {
                     disabled={mic.status === 'requesting'}
                   >
                     <Mic size={19} />
-                    Blow with microphone
+                    {cake.micStart}
                   </button>
                 )}
               </>
             ) : (
               <button type="button" className="btn btn-primary" onClick={relight}>
                 <Flame size={19} />
-                Light the candles again
+                {cake.relightLabel}
               </button>
             )}
           </div>
 
           <div className="mx-auto mt-5 max-w-md text-center font-label text-sm" role="status">
-            <p className="text-forest/70">{statusText[mic.status]}</p>
+            <p className="text-forest/70">{cake.status[mic.status]}</p>
             {mic.status === 'listening' && (
               <div className="mx-auto mt-2 h-2 w-48 overflow-hidden rounded-full bg-white/70">
                 <div

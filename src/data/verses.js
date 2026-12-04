@@ -10,7 +10,7 @@ export const verses = [
     id: 'amsal-3',
     reference: 'Amsal 3:1-2',
     text:
-      'Hai anakku, janganlah engkau melupakan ajaranku, dan biarlah hatimu memelihara perintahku, karena panjang umur dan lanjut usia serta sejahtera akan ditambahkan kepadamu.'
+      'Hai anakku, janganlah engkau melupakan ajaranku, dan biarlah hatimu memelihara perintahku, karena panjang umur dan lanjut usia serta sejahtera akan ditambahkannya kepadamu.'
   },
   {
     id: 'amsal-9',

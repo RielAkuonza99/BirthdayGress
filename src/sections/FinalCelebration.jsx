@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
-import { Check, Heart, PartyPopper, RotateCcw, Share2, Sparkles } from 'lucide-react'
+import { Check, Download, Heart, PartyPopper, RotateCcw, Share2, Sparkles, X } from 'lucide-react'
+import { gallery } from '../data/gallery'
 import { siteConfig } from '../data/siteConfig'
 import { fireworks } from '../utils/confetti'
 import Reveal from '../components/ui/Reveal'
@@ -34,6 +35,16 @@ export default function FinalCelebration({ onReplay }) {
   const reduce = useReducedMotion()
   const fired = useRef(false)
   const [toast, setToast] = useState('')
+  const [cardBlob, setCardBlob] = useState(null)
+  const [cardUrl, setCardUrl] = useState('')
+  const [selectedMemory, setSelectedMemory] = useState(null)
+  const [generating, setGenerating] = useState(false)
+
+  const closeCard = () => {
+    if (cardUrl) URL.revokeObjectURL(cardUrl)
+    setCardUrl('')
+    setCardBlob(null)
+  }
 
   useEffect(() => {
     if (!inView || fired.current) return
@@ -47,26 +58,120 @@ export default function FinalCelebration({ onReplay }) {
     return () => window.clearTimeout(timer)
   }, [toast])
 
-  const share = async () => {
-    const url = window.location.href
-    const payload = {
-      title: 'Happy 16th Birthday, Gress!',
-      text: final.shareText,
-      url
+  useEffect(() => {
+    if (!cardUrl) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (event) => {
+      if (event.key === 'Escape') closeCard()
     }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previous
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [cardUrl])
 
+  const makeGreetingCard = async () => {
+    setGenerating(true)
     try {
-      if (navigator.share) {
-        await navigator.share(payload)
-        return
+      const photo = gallery[Math.floor(Math.random() * gallery.length)]
+      const image = new Image()
+      image.src = photo.src
+      await new Promise((resolve, reject) => {
+        image.onload = resolve
+        image.onerror = reject
+      })
+
+      const canvas = document.createElement('canvas')
+      canvas.width = 1080
+      canvas.height = 1350
+      const ctx = canvas.getContext('2d')
+      if (!ctx) throw new Error('Canvas tidak tersedia')
+
+      const scale = Math.max(canvas.width / image.width, canvas.height / image.height)
+      const width = image.width * scale
+      const height = image.height * scale
+      ctx.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height)
+
+      const shade = ctx.createLinearGradient(0, 500, 0, 1350)
+      shade.addColorStop(0, 'rgba(20,42,30,0)')
+      shade.addColorStop(.35, 'rgba(20,42,30,.55)')
+      shade.addColorStop(1, 'rgba(20,42,30,.94)')
+      ctx.fillStyle = shade
+      ctx.fillRect(0, 0, 1080, 1350)
+
+      ctx.strokeStyle = 'rgba(255,244,220,.8)'
+      ctx.lineWidth = 5
+      ctx.strokeRect(42, 42, 996, 1266)
+      ctx.textAlign = 'center'
+      ctx.fillStyle = '#FFF4DC'
+      ctx.font = '600 34px Arial'
+      ctx.fillText('SELAMAT ULANG TAHUN', 540, 1010)
+      ctx.font = 'bold 92px Arial'
+      ctx.fillText('GRESSIA', 540, 1120)
+      ctx.font = '25px Arial'
+      ctx.fillText('INDRIANA MIKA GRESSIA SIAGIAN', 540, 1162)
+      ctx.font = '31px Arial'
+      ctx.fillText('4 DESEMBER 2026', 540, 1210)
+      ctx.font = 'italic 31px Arial'
+      ctx.fillText('Dengan sayang, Abang ♡', 540, 1262)
+
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 0.95))
+      if (!blob) throw new Error('Gagal membuat gambar')
+      const url = URL.createObjectURL(blob)
+      setCardBlob(blob)
+      setCardUrl(url)
+      setSelectedMemory(photo)
+    } catch (error) {
+      setToast('Foto belum bisa dimuat untuk kartu. Coba lagi ya.')
+    } finally {
+      setGenerating(false)
+    }
+  }
+
+  const downloadCard = () => {
+    if (!cardUrl) return
+    const link = document.createElement('a')
+    link.href = cardUrl
+    link.download = final.downloadName || 'kartu-ulang-tahun-gress.png'
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    setToast('Kartu berhasil disimpan ♡')
+  }
+
+  const shareCard = async () => {
+    if (!cardBlob) return
+    const file = new File([cardBlob], final.downloadName || 'kartu-ulang-tahun-gress.png', { type: 'image/png' })
+    try {
+      if (navigator.canShare?.({ files: [file] }) && navigator.share) {
+        await navigator.share({ files: [file], title: final.shareTitle, text: final.shareText })
+      } else {
+        downloadCard()
+        setToast('Gambar disimpan. Kamu bisa unggah ke aplikasi pilihanmu.')
       }
     } catch (error) {
-      if (error?.name === 'AbortError') return
+      if (error?.name !== 'AbortError') setToast('Gagal membuka menu berbagi.')
     }
-
-    const copied = await copyToClipboard(url)
-    setToast(copied ? final.sharedLabel : 'Copy this page URL to share it ♡')
   }
+
+  const shareLink = async () => {
+    const url = window.location.href
+    const copied = await copyToClipboard(url)
+    setToast(copied ? 'Link website berhasil disalin ♡' : url)
+  }
+
+  const openWhatsApp = () => {
+    const text = encodeURIComponent(`${final.shareText} ${window.location.href}`)
+    window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer')
+  }
+
+  const openFacebook = () => {
+    const url = encodeURIComponent(window.location.href)
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'noopener,noreferrer')
+  }
+
 
   return (
     <section
@@ -110,7 +215,7 @@ export default function FinalCelebration({ onReplay }) {
               {recipient.fullName}
             </p>
             <p className="font-label text-[0.65rem] uppercase tracking-[0.2em] text-forest/45">
-              14 · 12 · 2026 · {recipient.age} years of you
+              {final.cardDate} · {recipient.age} tahun
             </p>
           </div>
         </Reveal>
@@ -121,9 +226,9 @@ export default function FinalCelebration({ onReplay }) {
               <RotateCcw size={18} />
               {final.replayLabel}
             </button>
-            <button type="button" className="btn btn-cream" onClick={share}>
+            <button type="button" className="btn btn-cream" onClick={makeGreetingCard}>
               <Share2 size={18} />
-              {final.shareLabel}
+              {generating ? 'Lagi bikin kartu…' : final.shareLabel}
             </button>
           </div>
         </Reveal>
@@ -135,11 +240,34 @@ export default function FinalCelebration({ onReplay }) {
               {tagline}
             </span>
             <p className="font-label text-[0.6rem] uppercase tracking-[0.18em] text-forest/35">
-              A little world made just for you · 2026
+              Dunia kecil yang Abang buat khusus buat kamu · 2026
             </p>
           </div>
         </Reveal>
       </div>
+
+      <AnimatePresence>
+        {cardUrl && (
+          <motion.div className="fixed inset-0 z-[100] grid place-items-center bg-forest/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="share-card-title" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <motion.div className="relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-[2rem] bg-cream p-4 shadow-lift sm:p-6" initial={{ y: 22, scale: .97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 16, opacity: 0 }}>
+              <button type="button" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-pistachio text-forest" aria-label="Tutup kartu" onClick={closeCard}><X size={18}/></button>
+              <h3 id="share-card-title" className="title-md pr-12 text-forest">Kartu ucapanmu udah jadi!</h3>
+              <p className="mt-1 text-sm text-forest/65">Foto kenangan dipilih secara acak dari 16 foto di galeri.</p>
+              <img src={cardUrl} alt="Kartu ucapan ulang tahun Gressia" className="mx-auto mt-4 max-h-[52dvh] w-auto rounded-xl shadow-soft"/>
+              {selectedMemory && <p className="mt-2 text-center text-xs text-forest/55">Foto sorotan: {selectedMemory.caption}</p>}
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                <button type="button" className="btn btn-primary" onClick={downloadCard}><Download size={17}/> Simpan gambar</button>
+                <button type="button" className="btn btn-cream" onClick={shareCard}><Share2 size={17}/> Bagikan gambar</button>
+                <button type="button" className="btn btn-cream" onClick={openWhatsApp}>WhatsApp</button>
+                <button type="button" className="btn btn-cream" onClick={openFacebook}>Facebook · link</button>
+                <button type="button" className="btn btn-cream col-span-2" onClick={shareCard}>Instagram · bagikan gambar</button>
+                <button type="button" className="btn btn-cream col-span-2" onClick={shareLink}>Salin link website</button>
+              </div>
+              <p className="mt-3 text-center text-xs leading-relaxed text-forest/55">Untuk Instagram, bagikan gambar lewat menu berbagi HP atau simpan dulu lalu unggah dari aplikasi Instagram. Website tidak bisa memposting langsung ke akunmu.</p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* CSS fireworks decoration */}
       {!reduce && (

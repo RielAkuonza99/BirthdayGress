@@ -5,6 +5,7 @@ import { siteConfig } from '../data/siteConfig'
 import { celebrate, popBurst } from '../utils/confetti'
 import SectionHeading from '../components/ui/SectionHeading'
 import Reveal from '../components/ui/Reveal'
+import { playPop, playWin } from '../utils/sfx'
 
 const COLORS = ['#F5BFC1', '#A8C69F', '#C9DDBB', '#FFF4DC', '#E79A9D', '#B6D0AD']
 const MAX_BALLOONS = 9
@@ -112,6 +113,26 @@ export default function BalloonGame() {
     setPhase('playing')
   }, [DURATION])
 
+  // Kunci halaman selama game layar penuh supaya tidak bisa scroll ke bawah.
+  useEffect(() => {
+    if (phase !== 'playing') return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [phase])
+
+  const goToChristmas = useCallback(() => {
+    setPhase('idle')
+    window.requestAnimationFrame(() => {
+      document.getElementById('christmas')?.scrollIntoView({
+        behavior: reduce ? 'auto' : 'smooth',
+        block: 'start'
+      })
+    })
+  }, [reduce])
+
   // Countdown
   useEffect(() => {
     if (phase !== 'playing') return
@@ -175,7 +196,7 @@ export default function BalloonGame() {
       }
       return scoreRef.current
     })
-    if (won) celebrate()
+    if (won) { celebrate(); playWin() }
   }, [phase, TARGET, game.storageKey])
 
   const pop = (balloon, event) => {
@@ -185,6 +206,7 @@ export default function BalloonGame() {
       x: (rect.left + rect.width / 2) / window.innerWidth,
       y: (rect.top + rect.height / 2) / window.innerHeight
     })
+    playPop()
     setBalloons((items) =>
       items.map((item) => (item.id === balloon.id ? { ...item, popped: true } : item))
     )
@@ -204,7 +226,7 @@ export default function BalloonGame() {
     <section
       id="game"
       aria-labelledby="game-title"
-      className="section overflow-hidden bg-[#e6f0db]"
+      className={`section overflow-hidden bg-[#e6f0db] ${phase === 'playing' ? 'game-playing' : ''}`}
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="dot-grid absolute inset-0 opacity-25" />
@@ -212,18 +234,20 @@ export default function BalloonGame() {
         <div className="absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-matcha/40 blur-3xl" />
       </div>
 
-      <div className="shell relative">
+      <div className={`shell relative ${phase === 'playing' ? 'game-shell-playing' : ''}`}>
+        <div className={phase === 'playing' ? 'hidden' : ''}>
         <SectionHeading
           id="game-title"
           kicker={game.kicker}
           title={game.title}
           intro={game.intro}
         />
+        </div>
 
         <Reveal delay={0.08}>
-          <div className="mx-auto mt-9 max-w-3xl">
-            <div className="card overflow-hidden p-3 sm:p-4">
-              <div className="relative h-[58vh] min-h-[390px] max-h-[560px] overflow-hidden rounded-[1.6rem] bg-gradient-to-b from-[#dcefdc] via-[#eef6e8] to-[#fff4dc]">
+          <div className={`mx-auto mt-9 max-w-3xl ${phase === 'playing' ? 'game-stage-shell' : ''}`}>
+            <div className={`card overflow-hidden p-3 sm:p-4 ${phase === 'playing' ? 'game-card-playing' : ''}`}>
+              <div className={`relative h-[58vh] min-h-[390px] max-h-[560px] overflow-hidden rounded-[1.6rem] bg-gradient-to-b from-[#dcefdc] via-[#eef6e8] to-[#fff4dc] ${phase === 'playing' ? 'game-stage-playing' : ''}`}>
                 {/* sky decoration */}
                 <div className="pointer-events-none absolute inset-0" aria-hidden="true">
                   <div className="absolute left-6 top-10 h-10 w-24 rounded-full bg-white/55 blur-md" />
@@ -237,11 +261,11 @@ export default function BalloonGame() {
                   <div className="flex flex-wrap gap-2">
                     <span className="chip bg-cream/90">
                       <Sparkles size={13} />
-                      Score {score}
+                      Skor {score}
                     </span>
                     <span className="chip bg-cream/90">
                       <Trophy size={13} />
-                      Best {best}
+                      Rekor {best}
                     </span>
                   </div>
                   <span className="chip bg-cream/90">
@@ -264,7 +288,7 @@ export default function BalloonGame() {
                       key={balloon.id}
                       type="button"
                       onClick={(event) => pop(balloon, event)}
-                      aria-label={`Pop balloon, score ${score}`}
+                      aria-label={`Pecahkan balon, skor ${score}`}
                       className="absolute z-10 -translate-x-1/2 touch-manipulation"
                       style={{
                         left: `${balloon.left}%`,
@@ -272,9 +296,7 @@ export default function BalloonGame() {
                         height: balloon.size * 1.18,
                         bottom: reduce ? undefined : '-18%',
                         top: reduce ? `${balloon.top}%` : undefined,
-                        animation: reduce
-                          ? 'none'
-                          : `balloon-rise ${balloon.duration}s linear forwards`,
+                        animation: `balloon-rise ${reduce ? 7 : balloon.duration}s linear forwards`,
                         '--drift': `${balloon.drift}px`
                       }}
                     >
@@ -288,16 +310,16 @@ export default function BalloonGame() {
                     <div className="max-w-sm text-center">
                       <span className="chip mx-auto">
                         <Sparkles size={13} />
-                        One thumb is enough
+                        Cukup pakai satu jempol
                       </span>
-                      <h3 className="title-md mt-4">Ready, Gress?</h3>
+                      <h3 className="title-md mt-4">Siap, Gress?</h3>
                       <p className="mt-2 text-sm leading-relaxed text-forest/70">
-                        Pop {TARGET} balloons in {DURATION} seconds. Tap them before they float
-                        away.
+                        Pecahin {TARGET} balon dalam {DURATION} detik. Tekan balonnya sebelum
+                        mereka ngambang ke atas.
                       </p>
                       <button type="button" className="btn btn-primary mt-5" onClick={start}>
                         <Play size={18} />
-                        Start popping
+                        {game.startLabel}
                       </button>
                     </div>
                   </div>
@@ -314,29 +336,34 @@ export default function BalloonGame() {
                     >
                       <span className="chip mx-auto">
                         {result === 'win' ? <Trophy size={13} /> : <Sparkles size={13} />}
-                        {result === 'win' ? 'You did it!' : 'So close!'}
+                        {result === 'win' ? 'Berhasil!' : 'Hampir berhasil!'}
                       </span>
                       <h3 className="title-md mt-3">
-                        {score} / {TARGET} balloons
+                        {score} / {TARGET} balon
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-forest/70">
                         {result === 'win' ? game.win : game.lose}
                       </p>
                       <p className="mt-3 font-label text-xs uppercase tracking-[0.16em] text-forest/50">
-                        Best score · {best}
+                        Rekor terbaik · {best}
                       </p>
-                      <button type="button" className="btn btn-primary mt-5" onClick={start}>
-                        <RotateCcw size={18} />
-                        Play again
-                      </button>
+                      <div className="mt-5 flex flex-wrap justify-center gap-2">
+                        <button type="button" className="btn btn-cream" onClick={goToChristmas}>
+                          {game.nextLabel}
+                        </button>
+                        <button type="button" className="btn btn-primary" onClick={start}>
+                          <RotateCcw size={18} />
+                          Main lagi
+                        </button>
+                      </div>
                     </motion.div>
                   </div>
                 )}
               </div>
             </div>
 
-            <p className="mt-4 text-center font-label text-xs leading-relaxed text-forest/50">
-              Touch-friendly by design. No hover, no keyboard, no stress — just one happy thumb.
+            <p className={`mt-4 text-center font-label text-xs leading-relaxed text-forest/50 ${phase === 'playing' ? 'hidden' : ''}`}>
+              Ketuk balon yang melayang ke atas. Nggak perlu keyboard, cukup satu jempol!
             </p>
           </div>
         </Reveal>

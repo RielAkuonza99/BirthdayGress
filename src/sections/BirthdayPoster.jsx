@@ -16,19 +16,19 @@ function PosterPlaceholder({ compact = false }) {
 
       <Star size={18} className="text-berry-deep" fill="currentColor" strokeWidth={0} />
       <p className="mt-3 font-label text-[0.6rem] uppercase tracking-[0.24em] text-forest/55">
-        14 · 12 · 2026
+        4 Desember 2026
       </p>
       <p className={`font-display leading-none text-forest ${compact ? 'text-6xl' : 'text-7xl sm:text-8xl'}`}>
         16
       </p>
       <p className="mt-1 font-display text-2xl text-forest">Gress</p>
       <p className="mt-2 font-label text-[0.62rem] uppercase tracking-[0.2em] text-forest/60">
-        Happy Birthday
+        Selamat Ulang Tahun
       </p>
 
       <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-forest/10 px-3 py-1 font-label text-[0.58rem] uppercase tracking-[0.16em] text-forest/55">
         <Heart size={11} fill="currentColor" strokeWidth={0} />
-        Artwork slot
+        Slot karya
       </span>
       <span className="absolute bottom-5 left-0 right-0 font-label text-[0.55rem] uppercase tracking-[0.18em] text-forest/40">
         1080 × 1350
@@ -78,8 +78,7 @@ export default function BirthdayPoster() {
             <div className="mt-7 rounded-2xl border border-forest/10 bg-white/45 p-4 sm:max-w-md">
               <p className="flex items-start gap-2 text-sm leading-relaxed text-forest/70">
                 <Sparkles size={16} className="mt-0.5 shrink-0 text-berry-deep" />
-                Tap the frame to see the artwork at full size. It is made to sit beautifully on a
-                phone screen or a printed wall.
+                {poster.note}
               </p>
             </div>
           </Reveal>
@@ -130,15 +129,15 @@ export default function BirthdayPoster() {
 
       {import.meta.env.DEV && (
         <p className="shell relative mt-8 text-center font-label text-xs leading-relaxed text-forest/45">
-          Dev note: place the real artwork at <code>public/assets/images/poster/gressia-birthday-poster.webp</code>{' '}
-          (1080 × 1350, 4:5). Until then, the designed placeholder is shown.
+          Catatan dev: taruh karya asli di <code>public/assets/images/poster/gressia-birthday-poster.webp</code>{' '}
+          (1080 × 1350, 4:5). placeholder yang dirancang tetap muncul saat file belum ada.
         </p>
       )}
 
       <Lightbox
         open={open}
         onClose={() => setOpen(false)}
-        label="Birthday artwork viewer"
+        label={poster.viewerLabel}
       >
         <div className="overflow-hidden rounded-[1.6rem] bg-milk shadow-lift">
           <div className="grid max-h-[74vh] min-h-[46vh] place-items-center bg-forest/95 p-3 sm:p-5">

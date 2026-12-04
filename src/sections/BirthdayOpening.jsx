@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, Heart, Sparkles } from 'lucide-react'
 import { siteConfig } from '../data/siteConfig'
 import { burst } from '../utils/confetti'
+import { primeSfx } from '../utils/sfx'
 
 const balloons = [
   { color: '#F5BFC1', left: '6%', top: '16%', size: 74, delay: 0, drift: 10 },
@@ -45,6 +46,7 @@ export default function BirthdayOpening({ onEnter }) {
 
   const enter = () => {
     burst({ y: 0.55 })
+    primeSfx()
     onEnter()
   }
 
@@ -54,7 +56,7 @@ export default function BirthdayOpening({ onEnter }) {
       initial={false}
       exit={{ opacity: 0, scale: 1.015 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      aria-label="Birthday opening"
+      aria-label="Pembuka ulang tahun"
     >
       {/* Layered matcha wonderland background */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -145,13 +147,6 @@ export default function BirthdayOpening({ onEnter }) {
             <button type="button" className="btn btn-primary px-7 text-base" onClick={enter}>
               {opening.enterLabel}
               <ArrowRight size={19} />
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => onEnter()}
-            >
-              {opening.skipLabel}
             </button>
           </motion.div>
         </motion.div>

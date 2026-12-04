@@ -3,29 +3,29 @@ export const siteConfig = {
   recipient: {
     fullName: 'Indriana Mika Gressia Siagian',
     nickname: 'Gress',
-    birthday: '2010-12-14',
-    celebration: '2026-12-14',
+    birthday: '2010-12-04',
+    celebration: '2026-12-04',
     age: 16
   },
-  tagline: 'Dunia kecil yang dibuat khusus buat kamu.',
+  tagline: 'Dunia kecil yang Abang buat khusus buat kamu.',
   signature: 'Dibuat dengan sayang sama Abang.',
 
   opening: {
     kicker: 'Dunia Kecil Buat Kamu',
-    title: 'Happy Birthday, Gressia!',
+    title: 'Selamat Ulang Tahun, Gressia!',
     subtitle: 'Hari ini spesial banget, karena kamu juga spesial banget.',
-    dateLabel: '14 · 12 · 2026',
+    dateLabel: '4 Desember 2026',
     enterLabel: 'Masuk ke Dunia Gress ♡'
   },
 
   greeting: {
     kicker: 'Bagian 02 · Sepucuk Pesan',
-    title: 'Happy Sweet Sixteen, Gress!',
+    title: 'Selamat Ulang Tahun ke-16, Gress!',
     intro: 'Ada amplop kecil buat kamu. Kalau udah siap, tekan segelnya ya.',
     message:
-      'Hari ini semuanya tentang kamu. Semoga tahun keenam belas ini penuh bahagia, kenangan manis, keberanian, dan berkat yang nggak ada habisnya.',
+      'Abang bersyukur bisa melihat kamu tumbuh sampai hari ini. Semoga di usia yang baru, kamu selalu sehat, punya hati yang kuat, dan berani mencoba hal-hal baik. Kalau suatu hari terasa berat, istirahatlah sebentar lalu coba lagi. Abang akan selalu mendoakan dan mendukungmu.',
     buttonLabel: 'Ayo, buka dong ♡',
-    hidden: 'Psst... kamu adik paling manis di seluruh dunia.',
+    hidden: 'Nggak perlu buru-buru jadi sempurna. Tumbuhlah dengan caramu sendiri, tetap rendah hati, dan jangan takut punya cita-cita besar. Abang bangga sama kamu.',
     toLabel: 'Buat: Gress ♡',
     openHint: 'Ada surat kecil yang nungguin di dalam.',
     closeLabel: 'Tutup kartu',
@@ -35,7 +35,7 @@ export const siteConfig = {
 
   cake: {
     kicker: 'Bagian 03 · Kue Ulang Tahun',
-    title: 'Make a wish, Gress',
+    title: 'Buat Harapanmu, Gress',
     intro:
       'Ada enam belas lilin dan satu harapan besar. Tiup pakai mikrofon atau tekan tombolnya, sama-sama boleh kok.',
     wish: 'Make a wish, Gress! ✨',
@@ -86,9 +86,9 @@ export const siteConfig = {
     kicker: 'Bagian 05 · Balon Gummy',
     title: 'Pecahin balon gummy nya',
     intro:
-      'Tiga puluh detik, satu jempol, dan langit penuh balon. Pecahin sebanyak mungkin sebelum mereka kabur ke atas.',
-    win: 'Kamu berhasil! Gress, kamu resmi jadi legenda balon. 🎈',
-    lose: 'Balonnya kabur ke bulan. Coba sekali lagi yuk, tadi hampir banget loh. ♡',
+      'Kita punya waktu tiga puluh detik. Ketuk balon yang terbang ke atas sebanyak mungkin sebelum semuanya kabur!',
+    win: 'Yeay, berhasil! Refleks kamu hebat juga. 🎈',
+    lose: 'Masih banyak balon yang lolos. Nggak apa-apa, coba sekali lagi ya. ♡',
     startLabel: 'Mulai pecahin',
     againLabel: 'Main lagi',
     nextLabel: 'Lanjut ke Berkat Natal',
@@ -111,7 +111,7 @@ export const siteConfig = {
     kicker: 'Bagian 06 · Berkat Natal',
     title: 'Malam yang tenang, hati yang penuh',
     intro:
-      'Di bawah langit yang sama, ada empat ayat buat nemenin kamu masuk tahun baru. Merry Christmas, Gress.',
+      'Di bawah langit malam yang tenang, ada empat ayat yang Abang harap bisa menguatkan dan mengingatkan kamu bahwa Tuhan selalu menyertai langkahmu.',
     closing: 'Semoga terang-Nya selalu nemenin kamu sepanjang tahun.',
     sceneLabel: 'Suasana Natal bersalju dengan salib di kejauhan',
     treeLabel: 'Pohon Natal dengan lampu hangat',
@@ -130,7 +130,7 @@ export const siteConfig = {
     openAria: 'Buka segel dan baca suratnya',
     sealedWith: 'Disegel dengan sayang',
     note: 'Surat ini cuma ada di HP kamu. Nggak dikirim ke mana-mana.',
-    text: `Dear Gress,\n\nHappy 16th Birthday!\n\nSemoga kamu selalu inget betapa berharganya kamu.\n\nTerus tersenyum, terus bermimpi, dan jangan pernah berhenti jadi versi terbaik dari diri kamu sendiri.\n\nSetua apa pun kamu nanti, kamu akan selalu jadi adik kecil Abang.\n\nMakasih ya udah jadi bagian dari hidup Abang.\n\nDengan sayang,\nAbang ♡`
+    text: `Gress,\n\nSelamat ulang tahun yang ke-16. Abang bersyukur bisa melihat kamu tumbuh sampai sejauh ini.\n\nKe depannya, mungkin ada hal yang berjalan sesuai rencana dan ada juga yang nggak. Kalau suatu saat kamu gagal, jangan langsung meragukan dirimu. Istirahat sebentar, belajar lagi, lalu coba kembali.\n\nJaga kesehatan, tetap rendah hati, hormati orang-orang yang menyayangimu, dan jangan takut punya cita-cita besar. Tetap dekat sama Tuhan dan pegang hal-hal baik yang sudah diajarkan kepadamu.\n\nAbang mungkin nggak selalu punya jawaban untuk semuanya, tapi Abang akan selalu berusaha ada dan mendukung kamu.\n\nSelamat bertumbuh, Gress. Abang bangga sama kamu.\n\nDengan sayang,\nAbang`
   },
 
   poster: {
@@ -151,21 +151,21 @@ export const siteConfig = {
 
   final: {
     kicker: 'Bagian 09 · Pesta Penutup',
-    title: 'Happy 16th Birthday, Gress!',
+    title: 'Selamat Ulang Tahun ke-16, Gress!',
     message:
-      'Semoga tahun ini lebih lembut, lebih terang, dan lebih berani dari tahun kemarin. Terus mimpi warna-warni, terus ketawa lepas, dan jangan pernah lupa kalau kamu dicintai banget.',
+      'Semoga di usia yang baru ini kamu selalu diberi kesehatan, hati yang kuat, dan kebijaksanaan dalam memilih jalan. Terus belajar, berani mencoba, dan jangan takut berkembang. Abang akan selalu mendoakan dan mendukung langkahmu.',
     replayLabel: 'Balik ke awal',
     shareLabel: 'Bikin kartu ucapan',
     shareTitle: 'Kartu Ulang Tahun Gress',
     shareText: 'Kartu ulang tahun buat Gress ♡',
     sharedLabel: 'Kartu ucapan siap dibagikan!',
     copiedLabel: 'Link-nya udah disalin ♡',
-    cardTitle: 'Happy 16th Birthday',
+    cardTitle: 'Selamat Ulang Tahun ke-16',
     cardSubtitle: 'GRESSIA',
     cardMessage:
-      'Semoga tahun ini penuh tawa, cinta, dan mimpi yang jadi nyata. Kamu berharga, selalu.',
+      'Semoga kamu selalu sehat, bertumbuh jadi pribadi yang baik, dan berani mengejar cita-cita. Abang selalu mendukungmu.',
     cardFrom: 'Dari Abang, dengan sayang ♡',
-    cardDate: '14 · 12 · 2026',
+    cardDate: '4 Desember 2026',
     generatingLabel: 'Lagi bikin kartunya…',
     randomLabel: 'Foto sorotan dipilih acak buat kamu',
     saveLabel: 'Simpan gambar',

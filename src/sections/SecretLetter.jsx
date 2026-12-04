@@ -5,6 +5,7 @@ import { siteConfig } from '../data/siteConfig'
 import { burst } from '../utils/confetti'
 import SectionHeading from '../components/ui/SectionHeading'
 import Reveal from '../components/ui/Reveal'
+import { playOpen } from '../utils/sfx'
 
 function LetterEnvelope() {
   return (
@@ -12,7 +13,7 @@ function LetterEnvelope() {
       viewBox="0 0 460 320"
       className="h-full w-full"
       role="img"
-      aria-label="A sealed letter for Gress"
+      aria-label="Amplop surat untuk Gress"
     >
       <ellipse cx="230" cy="300" rx="170" ry="14" fill="#344B3B" opacity=".14" />
       <rect
@@ -96,7 +97,7 @@ function LetterEnvelope() {
         fontFamily="Fredoka, sans-serif"
         fontSize="21"
       >
-        For Gress ♡
+        Buat Gress ♡
       </text>
     </svg>
   )
@@ -110,6 +111,7 @@ export default function SecretLetter() {
   const paragraphs = letter.text.split('\n\n')
 
   const openLetter = () => {
+    playOpen()
     setOpen(true)
     burst({ y: 0.55 })
   }
@@ -156,7 +158,7 @@ export default function SecretLetter() {
                     onClick={openLetter}
                     aria-expanded={open}
                     aria-controls="secret-letter"
-                    aria-label="Break the seal and open the letter"
+                    aria-label={letter.openAria}
                     className="absolute left-1/2 top-[61%] grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-berry text-forest shadow-gummy ring-4 ring-cream/70 transition hover:scale-105 active:scale-95"
                   >
                     <Heart size={28} fill="currentColor" strokeWidth={0} />
@@ -193,7 +195,7 @@ export default function SecretLetter() {
                 <div className="paper-lines pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
                 <div className="relative p-6 sm:p-10">
                   <div className="flex items-start justify-between gap-4">
-                    <p className="eyebrow">For Gress</p>
+                    <p className="eyebrow">Buat Gress</p>
                     <span className="inline-flex rotate-2 flex-col items-center rounded-lg border border-dashed border-forest/25 px-3 py-1.5 font-label text-[0.6rem] uppercase tracking-[0.16em] text-forest/55">
                       <span>{letter.stamp}</span>
                       <Heart size={12} className="mt-1 text-berry-deep" fill="currentColor" strokeWidth={0} />
@@ -223,7 +225,7 @@ export default function SecretLetter() {
                     </button>
                     <span className="inline-flex items-center gap-2 font-label text-xs tracking-[0.14em] text-forest/50">
                       <Heart size={14} className="text-berry-deep" fill="currentColor" strokeWidth={0} />
-                      Sealed with love
+                      Dari Abang, dengan sayang
                     </span>
                   </div>
                 </div>
@@ -234,7 +236,7 @@ export default function SecretLetter() {
 
         <Reveal delay={0.15}>
           <p className="mx-auto mt-6 max-w-md text-center font-label text-xs leading-relaxed text-forest/50">
-            The letter stays on this device. Nothing is sent anywhere.
+            Surat ini cuma tersimpan di halaman ini. Nggak dikirim ke mana-mana.
           </p>
         </Reveal>
       </div>

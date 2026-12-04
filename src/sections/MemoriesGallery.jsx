@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Camera, Heart, Maximize2 } from 'lucide-react'
 import { gallery } from '../data/gallery'
 import { siteConfig } from '../data/siteConfig'
@@ -79,11 +80,11 @@ export default function MemoriesGallery() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
             <span className="chip">
               <Camera size={13} />
-              16 little frames
+              16 foto kenangan
             </span>
             <span className="chip">
               <Maximize2 size={13} />
-              Tap to open
+              Tekan untuk membuka
             </span>
           </div>
         </Reveal>
@@ -100,7 +101,7 @@ export default function MemoriesGallery() {
                 <button
                   type="button"
                   onClick={() => open(index)}
-                  aria-label={`Open memory ${index + 1}: ${photo.alt}`}
+                  aria-label={`${galleryCopy.openLabel} ${index + 1}: ${photo.alt}`}
                   className={`group relative h-full w-full overflow-hidden rounded-[1.4rem] bg-pistachio/40 text-left shadow-soft ring-1 ring-forest/10 transition duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:-translate-y-0.5 ${
                     featured ? 'rounded-[1.8rem]' : ''
                   }`}
@@ -115,7 +116,7 @@ export default function MemoriesGallery() {
                         {photo.caption}
                       </span>
                       <span className="mt-0.5 block font-label text-[0.6rem] uppercase tracking-[0.16em] text-cream/70">
-                        Memory {String(index + 1).padStart(2, '0')}
+                        Kenangan {String(index + 1).padStart(2, '0')}
                       </span>
                     </span>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cream/20 text-cream backdrop-blur-sm">
@@ -134,8 +135,8 @@ export default function MemoriesGallery() {
 
         {import.meta.env.DEV && (
           <p className="mt-6 text-center font-label text-xs leading-relaxed text-forest/45">
-            Dev note: add photos to <code>public/assets/images/memories/photo-01.webp</code> …{' '}
-            <code>photo-16.webp</code>. Each missing file shows the designed placeholder.
+            Catatan dev: tambah foto ke <code>public/assets/images/memories/photo-01.webp</code> …{' '}
+            <code>photo-16.webp</code>. Foto yang belum ada diganti placeholder cantik.
           </p>
         )}
       </div>
@@ -146,10 +147,18 @@ export default function MemoriesGallery() {
         onPrev={previous}
         onNext={next}
         counter={active !== null ? `${String(active + 1).padStart(2, '0')} / 16` : ''}
-        label="Memory viewer"
+        label="Lihat kenangan"
       >
         {activePhoto && (
-          <div className="overflow-hidden rounded-[1.6rem] bg-milk shadow-lift">
+          <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={activePhoto.id}
+            initial={{ opacity: 0, x: 24, scale: 0.985 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: -18, scale: 0.99 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden rounded-[1.6rem] bg-milk shadow-lift"
+          >
             <div className="relative grid max-h-[68vh] min-h-[42vh] place-items-center bg-forest/95">
               {activeFailed ? (
                 <PhotoPlaceholder
@@ -170,12 +179,13 @@ export default function MemoriesGallery() {
               <div>
                 <p className="font-display text-lg text-forest">{activePhoto.caption}</p>
                 <p className="mt-0.5 font-label text-xs uppercase tracking-[0.16em] text-forest/50">
-                  Memory {String(active + 1).padStart(2, '0')} of 16
+                  Kenangan {String(active + 1).padStart(2, '0')} {galleryCopy.counterSuffix}
                 </p>
               </div>
               <p className="max-w-xs text-sm leading-relaxed text-forest/60">{activePhoto.alt}</p>
             </div>
-          </div>
+          </motion.div>
+          </AnimatePresence>
         )}
       </Lightbox>
     </section>

@@ -85,14 +85,14 @@ export default function Navigation() {
 
       {/* Desktop navigation */}
       <nav
-        aria-label="Section navigation"
+        aria-label="Navigasi bagian"
         className="fixed left-1/2 top-3 z-40 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-forest/10 bg-cream/95 p-1.5 shadow-soft backdrop-blur-sm md:flex"
       >
         <button
           type="button"
           onClick={() => go('opening')}
           className="grid h-9 w-9 place-items-center rounded-full bg-berry text-forest transition hover:bg-berry-deep"
-          aria-label="Back to the beginning"
+          aria-label="Balik ke awal"
         >
           <Heart size={16} fill="currentColor" strokeWidth={0} />
         </button>
@@ -124,7 +124,7 @@ export default function Navigation() {
         onClick={() => setOpen((current) => !current)}
         aria-expanded={open}
         aria-controls="mobile-nav"
-        aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-label={open ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
         className="btn btn-cream btn-icon fixed right-3 top-3 z-[70] shadow-lift md:hidden"
       >
         {open ? <X size={21} /> : <Menu size={21} />}
@@ -135,7 +135,7 @@ export default function Navigation() {
           <>
             <motion.button
               type="button"
-              aria-label="Close navigation menu"
+              aria-label="Tutup menu navigasi"
               className="fixed inset-0 z-40 bg-forest/45 backdrop-blur-sm md:hidden"
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -145,7 +145,7 @@ export default function Navigation() {
 
             <motion.nav
               id="mobile-nav"
-              aria-label="Section navigation"
+              aria-label="Navigasi bagian"
               className="fixed right-3 top-3 z-50 w-[min(20rem,calc(100vw-1.5rem))] rounded-[2rem] border border-forest/10 bg-cream p-3 pt-16 shadow-lift md:hidden"
               initial={reduce ? false : { opacity: 0, y: -14, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -153,7 +153,7 @@ export default function Navigation() {
               transition={{ duration: reduce ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
               <p className="px-3 pb-2 font-label text-[0.6rem] uppercase tracking-[0.2em] text-forest/45">
-                Jump to
+                Lompat ke
               </p>
               <ul className="space-y-1">
                 {sections.map((section, index) => {
@@ -184,7 +184,7 @@ export default function Navigation() {
                 })}
               </ul>
               <p className="mt-3 border-t border-forest/10 px-3 pt-3 font-label text-[0.6rem] uppercase tracking-[0.16em] text-forest/40">
-                A Little World Made Just for You
+                Dunia kecil yang dibuat khusus buat kamu
               </p>
             </motion.nav>
           </>

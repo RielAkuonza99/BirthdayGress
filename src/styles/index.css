@@ -427,3 +427,30 @@ input[type='range'] {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Balloon round: fullscreen playfield and continuous upward flight. */
+@keyframes balloon-rise {
+  0% { transform: translate3d(-50%, 0, 0) rotate(-7deg); opacity: 0; }
+  7% { opacity: 1; }
+  25% { transform: translate3d(calc(-50% + var(--drift, 0px)), -30vh, 0) rotate(3deg); }
+  50% { transform: translate3d(calc(-50% - var(--drift, 0px)), -62vh, 0) rotate(-5deg); }
+  75% { transform: translate3d(calc(-50% + var(--drift, 0px)), -94vh, 0) rotate(4deg); }
+  100% { transform: translate3d(calc(-50% - var(--drift, 0px)), -125vh, 0) rotate(-4deg); opacity: .92; }
+}
+.game-playing {
+  position: fixed !important;
+  inset: 0;
+  z-index: 80;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0 !important;
+  padding: max(env(safe-area-inset-top), .5rem) 0 max(env(safe-area-inset-bottom), .5rem);
+  background: #e6f0db;
+}
+.game-shell-playing { width: 100%; max-width: none; height: 100%; padding: 0 .5rem; }
+.game-stage-shell { height: 100%; max-width: none; margin: 0; }
+.game-playing .shell > div:last-child { height: 100%; }
+.game-card-playing { height: 100%; padding: .35rem; border: 0; border-radius: 1.25rem; background: transparent; box-shadow: none; }
+.game-stage-playing { height: 100%; min-height: 0; max-height: none; border-radius: 1rem; }

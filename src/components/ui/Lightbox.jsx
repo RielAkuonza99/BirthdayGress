@@ -13,7 +13,7 @@ export default function Lightbox({
   onPrev,
   onNext,
   counter,
-  label = 'Image viewer',
+  label = 'Penampil gambar',
   children
 }) {
   const closeRef = useRef(null)
@@ -96,7 +96,7 @@ export default function Lightbox({
               ref={closeRef}
               type="button"
               className="btn btn-cream btn-icon absolute -top-2 right-0 z-10 shadow-lift sm:-right-2"
-              aria-label="Close viewer"
+              aria-label="Tutup penampil"
               onClick={() => handlers.current.onClose?.()}
             >
               <X size={20} />
@@ -110,7 +110,7 @@ export default function Lightbox({
                   <button
                     type="button"
                     className="btn btn-ghost-light btn-icon"
-                    aria-label="Previous image"
+                    aria-label="Gambar sebelumnya"
                     onClick={() => handlers.current.onPrev?.()}
                   >
                     <ChevronLeft size={22} />
@@ -125,7 +125,7 @@ export default function Lightbox({
                   <button
                     type="button"
                     className="btn btn-ghost-light btn-icon"
-                    aria-label="Next image"
+                    aria-label="Gambar berikutnya"
                     onClick={() => handlers.current.onNext?.()}
                   >
                     <ChevronRight size={22} />

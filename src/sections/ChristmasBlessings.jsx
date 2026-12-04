@@ -91,9 +91,9 @@ function ChristmasScene() {
       </div>
 
       {/* ground */}
-      <div className="absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-b from-[#173425] to-[#0b1c15]" />
+      <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-b from-[#f7fbf7] via-[#edf5ef] to-[#dce9e0]" />
       <div className="absolute inset-x-0 bottom-0 h-[28%] overflow-hidden" aria-hidden="true">
-        <div className="absolute -bottom-16 left-1/2 h-40 w-[130%] -translate-x-1/2 rounded-[50%] bg-[#0a1912]" />
+        <div className="absolute -bottom-16 left-1/2 h-40 w-[130%] -translate-x-1/2 rounded-[50%] bg-[#f8fbf8] shadow-[0_-10px_35px_rgba(255,255,255,.25)]" />
       </div>
 
       {/* tree glow */}
@@ -104,7 +104,7 @@ function ChristmasScene() {
         viewBox="0 0 220 300"
         className="absolute bottom-[8%] left-1/2 h-[64%] -translate-x-1/2"
         role="img"
-        aria-label="A Christmas tree glowing with warm lights"
+        aria-label={siteConfig.christmas.treeLabel}
       >
         <rect x="100" y="238" width="20" height="42" rx="5" fill="#2a1f16" />
         <polygon points="110,34 178,132 42,132" fill="#123326" stroke="#1e4a36" strokeWidth="2" />
@@ -134,42 +134,28 @@ function ChristmasScene() {
         </g>
       </svg>
 
-      {/* birthday girl silhouette */}
-      <svg
-        viewBox="0 0 120 230"
-        className="absolute bottom-[12%] right-[8%] h-[38%]"
-        aria-hidden="true"
-      >
-        <ellipse cx="60" cy="222" rx="34" ry="5" fill="#000" opacity=".3" />
-        <path
-          d="M36 48c0-19 11-31 28-31s28 12 28 31c0 20-7 34-7 52H43c0-18-7-32-7-52Z"
-          fill="#09130f"
-        />
-        <circle cx="64" cy="48" r="17" fill="#101f18" />
-        <path d="M45 98c0-11 8-19 19-19s19 8 19 19l7 82H38l7-82Z" fill="#09130f" />
-        <path
-          d="M45 104c-7 17-9 34-7 48M83 104c7 17 9 34 7 48"
-          stroke="#09130f"
-          strokeWidth="9"
-          strokeLinecap="round"
-          fill="none"
-        />
-        <path d="M54 180v34M74 180v34" stroke="#09130f" strokeWidth="8" strokeLinecap="round" />
-        <path
-          d="M82 40c6 12 8 26 6 40"
-          stroke="#FFD9A0"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          opacity=".55"
-          fill="none"
-        />
+      {/* Sosok Yesus simbolis dengan wajah bercahaya. */}
+      <svg viewBox="0 0 180 260" className="absolute bottom-[10%] right-[5%] h-[43%]" role="img" aria-label="Sosok Yesus dengan wajah bercahaya">
+        <defs>
+          <radialGradient id="jesus-halo"><stop offset="0" stopColor="#FFFDF1"/><stop offset=".45" stopColor="#FFE6A8" stopOpacity=".72"/><stop offset="1" stopColor="#FFE6A8" stopOpacity="0"/></radialGradient>
+          <linearGradient id="jesus-robe" x1="0" x2="1"><stop stopColor="#FFFDF7"/><stop offset="1" stopColor="#DCE8DC"/></linearGradient>
+        </defs>
+        <ellipse cx="91" cy="65" rx="70" ry="70" fill="url(#jesus-halo)"/>
+        <path d="M67 68q-7-40 21-48 34-8 39 35l-8 27Z" fill="#49382B"/>
+        <ellipse cx="92" cy="59" rx="22" ry="27" fill="#D9A77E"/>
+        <path d="M69 52q-1-31 23-34 25 2 26 31-10-12-23-13-12 0-26 16" fill="#49382B"/>
+        <path d="M80 61q4 3 8 0m10 0q4 3 8 0" stroke="#654532" strokeWidth="2" fill="none" strokeLinecap="round"/>
+        <path d="M88 73q4 3 8 0" stroke="#8D5F49" strokeWidth="2" fill="none" strokeLinecap="round"/>
+        <path d="M61 94q30-18 61 0l29 130H30Z" fill="url(#jesus-robe)" stroke="#F8EED8" strokeWidth="2"/>
+        <path d="M91 94v116m-28-99q-12 33-5 69m57-69q12 33 5 69" stroke="#C7D7C7" strokeWidth="3" fill="none"/>
+        <path d="M63 113q-24 12-27 40m83-40q24 12 27 40" stroke="#D9A77E" strokeWidth="11" strokeLinecap="round" fill="none"/>
+        <ellipse cx="91" cy="228" rx="57" ry="7" fill="#9BAFA2" opacity=".25"/>
       </svg>
-
       {/* bottom label */}
       <div className="absolute inset-x-0 bottom-4 flex justify-center">
         <span className="chip chip-dark">
           <Snowflake size={13} />
-          Christmas night
+          Malam Natal
         </span>
       </div>
     </div>

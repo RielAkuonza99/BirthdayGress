@@ -85,9 +85,9 @@ Put the sixteen photos in the memories folder using exactly those filenames. Upd
 
 `npm run build` completes successfully with Vite 5.4. Latest output:
 
-- app JS: ~403 KB (131 KB gzip)
+- app JS: ~418 KB (136 KB gzip)
 - 3D chunk: ~843 KB (227 KB gzip), loaded only when the cake enters view
-- CSS: ~41.7 KB (8.6 KB gzip)
+- CSS: ~43.6 KB (9.1 KB gzip)
 
 ### ✅ Browser smoke-tested
 
@@ -97,13 +97,12 @@ Automated **headless Chromium** (Playwright) run on a production-like dev server
 - greeting card open/close
 - cake tap-to-blow and wish state
 - gallery lightbox, arrow navigation, Escape close
-- balloon game start, score increment, 30-second result, play again
-- all four verse references rendered
-- letter open/fold
-- poster lightbox
-- share feedback and replay
-- music autostart after Enter, pause, resume, mute, hide/show
-- mobile drawer navigation and active state
+- balloon game start, score increment, 30-second result, next section
+- 16 gallery photos loading, lightbox slide transition, keyboard controls
+- 4 exact Indonesian verses, secret letter, artwork lightbox
+- greeting card PNG generation (1080 × 1350) from a random memory and download
+- music starts at 0s after Enter, pauses on pagehide and replay
+- mute, hide/show, and mobile drawer navigation with active state
 - **no horizontal overflow at 360, 390, 430, 768, and 1280 px**
 - reduced-motion context loads and interacts without page errors
 
@@ -152,8 +151,19 @@ public/assets/                music now; photos and poster to be added
 
 ---
 
-## Deployment
+## Deploy ke Vercel
 
-Deployment is intentionally deferred. When ready, any static host works: build with `npm run build` and publish `dist/`. Vercel can import the repository as a Vite project with the default build command and output directory.
+Repository: `https://github.com/RielAkuonza99/BirthdayGress.git` (branch `main`).
 
-Do not commit `.env` files; `.gitignore` already excludes them.
+1. Buka <https://vercel.com/new>, pilih **Import Git Repository**, lalu pilih `RielAkuonza99/BirthdayGress`.
+2. Biarkan pengaturan default:
+   - Framework Preset: **Vite**
+   - Root Directory: `./`
+   - Install Command: `npm ci`
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+   - Node.js: **20.x**
+3. Tidak ada environment variable yang wajib diisi. Klik **Deploy**.
+4. Setelah deploy, uji di HP sungguhan: musik dari detik 0, 16 foto, game balon, mikrofon, surat, artwork, dan unduh kartu ucapan.
+
+Panduan lengkap dan catatan keamanan token ada di `FIXES_AND_DEPLOY.md`. Jangan commit `.env` files; `.gitignore` sudah mengabaikannya.

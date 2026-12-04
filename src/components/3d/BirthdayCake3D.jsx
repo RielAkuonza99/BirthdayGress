@@ -26,7 +26,7 @@ function IcingDrips({ radius, y, count, color, size = 0.1 }) {
 function Tier({ y, radius, height, body, icing, drips = 10 }) {
   return (
     <group position={[0, y, 0]}>
-      <mesh castShadow receiveShadow>
+      <mesh receiveShadow>
         <cylinderGeometry args={[radius, radius, height, 56]} />
         {material(body, 0.6)}
       </mesh>
@@ -51,7 +51,7 @@ function Candle({ x, z, color, lit, delay = 0 }) {
   })
 
   return (
-    <group position={[x, 1.38, z]}>
+    <group position={[x, 0.76, z]}>
       <mesh castShadow>
         <cylinderGeometry args={[0.085, 0.085, 0.06, 16]} />
         {material('#FFF4DC', 0.4)}
@@ -119,14 +119,8 @@ function Cake({ lit }) {
     group.current.position.y = Math.sin(clock.elapsedTime * 1.2) * 0.035
   })
 
-  const candles = [
-    ['#F5BFC1', 0],
-    ['#FFF4DC', 1],
-    ['#C9DDBB', 2],
-    ['#F5BFC1', 3],
-    ['#FFF4DC', 4],
-    ['#C9DDBB', 5]
-  ]
+  const candlePalette = ['#F5BFC1', '#FFF4DC', '#C9DDBB', '#E79A9D']
+  const candles = Array.from({ length: 16 }, (_, index) => [candlePalette[index % candlePalette.length], index])
 
   return (
     <group ref={group} position={[0, -0.2, 0]}>
@@ -162,8 +156,8 @@ function Cake({ lit }) {
         return (
           <Candle
             key={index}
-            x={Math.cos(angle) * 0.55}
-            z={Math.sin(angle) * 0.55}
+            x={Math.cos(angle) * 0.78}
+            z={Math.sin(angle) * 0.78}
             color={color}
             lit={lit}
             delay={index * 0.7}
@@ -195,8 +189,8 @@ export default function BirthdayCake3D({ lit, lowPower, onFailure, onReady }) {
   return (
     <Canvas
       camera={{ position: [0, 1.5, 6.4], fov: 38 }}
-      dpr={lowPower ? 1 : [1, 1.75]}
-      shadows={!lowPower}
+      dpr={lowPower ? 1 : [1, 1.35]}
+      shadows={false}
       style={{ width: '100%', height: '100%' }}
       gl={{ antialias: !lowPower, powerPreference: 'low-power', alpha: true }}
       onCreated={({ gl }) => {

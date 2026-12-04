@@ -4,7 +4,7 @@ export const verses = [
     id: 'bilangan',
     reference: 'Bilangan 6:24-26',
     text:
-      'Tuhan memberkati engkau dan melindungi engkau; Tuhan menyinari engkau dengan wajah-Nya dan memberi engkau kasih karunia; Tuhan menghadapkan wajah-Nya kepadamu dan memberi engkau damai sejahtera.'
+      'TUHAN memberkati engkau dan melindungi engkau; TUHAN menyinari engkau dengan wajah-Nya dan memberi engkau kasih karunia; TUHAN menghadapkan wajah-Nya kepadamu dan memberi engkau damai sejahtera.'
   },
   {
     id: 'amsal-3',
@@ -16,7 +16,7 @@ export const verses = [
     id: 'amsal-9',
     reference: 'Amsal 9:11',
     text:
-      'Karena oleh aku (hikmat) umurmu diperpanjang dan tahun-tahun hidupmu ditambah.'
+      'Karena oleh aku umurmu diperpanjang, dan tahun-tahun hidupmu ditambah.'
   },
   {
     id: 'mazmur-91',

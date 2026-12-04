@@ -130,7 +130,7 @@ export const siteConfig = {
     openAria: 'Buka segel dan baca suratnya',
     sealedWith: 'Disegel dengan sayang',
     note: 'Surat ini cuma ada di HP kamu. Nggak dikirim ke mana-mana.',
-    text: `Dear Gress,\n\nSelamat ulang tahun ke-16!\n\nAbang cuma mau kamu tahu kalau kamu berharga dan punya banyak hal baik di depan sana.\n\nTetap jadi Gress yang punya rasa ingin tahu, berani belajar, dan nggak gampang menyerah.\n\nKapan pun kamu butuh tempat cerita atau bantuan, Abang akan berusaha ada buat kamu.\n\nTerima kasih sudah jadi adik yang membawa banyak cerita di keluarga kita.\n\nDengan sayang,\nAbang ♡`
+    text: `Hai Gress,\n\nSelamat ulang tahun ke-16!\n\nAbang cuma mau kamu tahu kalau kamu berharga dan punya banyak hal baik di depan sana.\n\nTetap jadi Gress yang punya rasa ingin tahu, berani belajar, dan nggak gampang menyerah.\n\nKapan pun kamu butuh tempat cerita atau bantuan, Abang akan berusaha ada buat kamu.\n\nTerima kasih sudah jadi adik yang membawa banyak cerita di keluarga kita.\n\nDengan sayang,\nAbang ♡`
   },
 
   poster: {

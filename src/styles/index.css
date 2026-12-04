@@ -427,3 +427,21 @@ input[type='range'] {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Balloon game motion: balloons start below the playfield and float fully upward. */
+@keyframes balloon-rise {
+  0% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  20% { transform: translate3d(calc(var(--drift) * .22), -22vh, 0) rotate(3deg); }
+  50% { transform: translate3d(calc(var(--drift) * .58), -62vh, 0) rotate(-3deg); }
+  80% { transform: translate3d(calc(var(--drift) * .88), -104vh, 0) rotate(4deg); }
+  100% { transform: translate3d(var(--drift), -132vh, 0) rotate(0deg); }
+}
+@keyframes pop-particle {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--px)), calc(-50% + var(--py))) scale(.15); }
+}
+.animate-pop-particle { animation: pop-particle .34s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-particle { animation: none; opacity: 0; }
+}

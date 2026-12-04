@@ -236,7 +236,7 @@ export default function FinalCelebration({ onReplay }) {
               {recipient.fullName}
             </p>
             <p className="font-label text-[0.65rem] uppercase tracking-[0.2em] text-forest/45">
-              04 · 12 · 2026 · {recipient.age} years of you
+              04 · 12 · 2026 · {recipient.age} tahun
             </p>
           </div>
         </Reveal>
@@ -261,7 +261,7 @@ export default function FinalCelebration({ onReplay }) {
               {tagline}
             </span>
             <p className="font-label text-[0.6rem] uppercase tracking-[0.18em] text-forest/35">
-              A little world made just for you · 2026
+              Dunia kecil yang dibuat khusus buat kamu · 2026
             </p>
           </div>
         </Reveal>

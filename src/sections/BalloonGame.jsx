@@ -315,8 +315,7 @@ export default function BalloonGame() {
                       </span>
                       <h3 className="title-md mt-4">Siap, Gress?</h3>
                       <p className="mt-2 text-sm leading-relaxed text-forest/70">
-                        Pop {TARGET} balloons in {DURATION} seconds. Tap them before they float
-                        away.
+                        Pecahkan {TARGET} balon dalam {DURATION} detik. Tekan balonnya sebelum terbang ke atas.
                       </p>
                       <button type="button" className="btn btn-primary mt-5" onClick={start}>
                         <Play size={18} />

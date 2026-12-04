@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gressia Birthday Wonderland — Motion Audit · design-motion-principles</title>
+
+<!--
+  ════════════════════════════════════════════════════════════════════
+  design-motion-principles MOTION AUDIT
+  project: "Gressia Birthday Wonderland" (personal birthday site · React + Motion + R3F)
+  ════════════════════════════════════════════════════════════════════
+  Canonical HTML report for the motion audit. Self-contained: one file,
+  no local asset dependencies. Fonts load from a CDN with a robust
+  fallback stack and degrade gracefully offline.
+
+  DISTINCT SIBLING of thumb-first's report-template.html — same system
+  architecture (OKLCH tokens, mono micro-labels, severity channel,
+  finding cards), but its OWN identity: COOL slate-graphite (hue 255)
+  instead of warm graphite, a magenta-rose accent, and the Familjen /
+  Onest / Geist Mono type family. The personality is time + movement.
+
+  COLOR CHANNELS — keep them separate:
+    • Fixed identity .... cool slate-graphite + chalk. Carries NO meaning.
+    • --accent .......... ONE color SAMPLED FROM THE AUDITED PRODUCT.
+                          Brand chrome only (eyebrow tick, section
+                          numerals, links, recommended-motion accents).
+                          NEVER used for severity or the timing ramp.
+    • Severity .......... fixed: --crit / --imp / --opp. Never adaptive.
+    • Timing ramp ....... fixed: instant/responsive (green) · deliberate
+                          (amber) · sluggish (red). Diagram + legend only.
+    • Verdict chips ..... fixed: strong / concern / problem / mixed.
+
+  THE DEMO CARDS are the centerpiece — the only animated elements in the
+  document. Each Critical or Important finding gets a live, looping CSS
+  demo of the RECOMMENDED motion, with a pure-CSS Light/Dark stage toggle
+  so the reader can check the motion on either surface. Opportunities
+  never get a demo card. The report itself has NO entrance, scroll, or
+  mount animation — anything else would reproduce the slop this skill
+  audits against.
+
+  MODULAR SECTIONS — render a section ONLY if the audit produced it.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* ——— Fixed identity: COOL slate-graphite + chalk (near-achromatic) ——— */
+    --ink:        oklch(0.155 0.006 255);
+    --surface:    oklch(0.195 0.007 255);
+    --surface-2:  oklch(0.235 0.008 255);
+    --paper:      oklch(0.945 0.004 255);
+    --paper-dim:  oklch(0.800 0.006 255);
+    --muted:      oklch(0.680 0.008 255);
+    --faint:      oklch(0.505 0.008 255);
+    --line:       oklch(0.95 0.01 255 / 0.09);
+    --line-strong:oklch(0.95 0.01 255 / 0.16);
+
+    /* ——— Accent (NEUTRAL BY DEFAULT) ———
+       The report has no primary color. --accent aliases the contrast
+       neutral (--paper) so any element that historically wanted a brand
+       splash now reads as quiet chrome. An individual audit can repoint
+       these three to a sampled brand color if appropriate, but the
+       default — and the worked example — keeps the chrome neutral and
+       lets severity be the only color in the report. */
+    --accent:      var(--paper);
+    --accent-soft: var(--paper-dim);
+    --accent-tint: color-mix(in oklch, var(--paper) 12%, transparent);
+
+    /* ——— Severity (FIXED — never adaptive) ——— */
+    --crit:      oklch(0.655 0.185 25);
+    --crit-tint: oklch(0.655 0.185 25 / 0.15);
+    --imp:       oklch(0.805 0.125 78);
+    --imp-tint:  oklch(0.805 0.125 78 / 0.15);
+    --opp:       oklch(0.745 0.135 152);
+    --opp-tint:  oklch(0.745 0.135 152 / 0.15);
+
+    /* ——— Timing-budget ramp (FIXED — diagram + its legend only) ——— */
+    --t-good:  oklch(0.745 0.135 152);  /* instant + responsive */
+    --t-mid:   oklch(0.805 0.125 78);   /* deliberate           */
+    --t-slow:  oklch(0.655 0.185 25);   /* sluggish             */
+
+    /* ——— Verdict (FIXED — lens table) ——— */
+    --strong:  var(--opp);
+    --concern: var(--imp);
+    --problem: var(--crit);
+
+    /* ——— Spacing (4pt scale, semantic) ——— */
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px;
+    --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+
+    --display: "Familjen Grotesk", "Hanken Grotesk", system-ui, sans-serif;
+    --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  /* ═══════════════ LIGHT-MODE OVERRIDES ═══════════════
+     Activated when the global theme toggle is set to Light. Every token
+     above gets a counterpart here — same hue, mirrored L — so the report
+     reads cleanly on light backgrounds. Hue stays 255 (cool slate) so the
+     identity is the same character, just inverted. */
+  :root:has(#theme-light:checked) {
+    --ink:        oklch(0.985 0.003 255);  /* light page bg */
+    --surface:    oklch(0.965 0.004 255);
+    --surface-2:  oklch(0.940 0.005 255);
+    --paper:      oklch(0.180 0.006 255);  /* dark text */
+    --paper-dim:  oklch(0.330 0.008 255);
+    --muted:      oklch(0.475 0.010 255);
+    --faint:      oklch(0.640 0.009 255);
+    --line:       oklch(0.180 0.010 255 / 0.12);
+    --line-strong:oklch(0.180 0.010 255 / 0.22);
+
+    /* Accent stays aliased to --paper (now the dark ink in light mode),
+       so chrome inverts automatically. No additional override needed. */
+
+    /* Severity: same hues, deeper L for legibility on light bg */
+    --crit:      oklch(0.555 0.195 25);
+    --crit-tint: oklch(0.555 0.195 25 / 0.12);
+    --imp:       oklch(0.580 0.155 78);
+    --imp-tint:  oklch(0.580 0.155 78 / 0.14);
+    --opp:       oklch(0.555 0.140 152);
+    --opp-tint:  oklch(0.555 0.140 152 / 0.13);
+
+    /* Timing ramp follows severity */
+    --t-good: oklch(0.555 0.140 152);
+    --t-mid:  oklch(0.580 0.155 78);
+    --t-slow: oklch(0.555 0.195 25);
+  }
+
+  /* SVG dot label: light text in light-mode (deeper dots), dark text in dark-mode (lighter dots) */
+  :root:has(#theme-light:checked) .tf-dot-text { fill: oklch(0.985 0.003 255); }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--accent-tint); }
+  a { color: var(--accent-soft); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 40px) 96px; }
+
+  /* shared micro-label */
+  .mono-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  code { font-family: var(--mono); font-size: 0.86em; color: var(--paper-dim); }
+
+  /* visually-hidden (theme + stage radios) */
+  .vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* ───────────── Global theme switch ───────────── */
+  .theme-switch { display: flex; justify-content: flex-end; margin-bottom: var(--s5); }
+  .theme-switch__pill { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line-strong); border-radius: 100px; overflow: hidden; }
+  .theme-switch__pill label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 6px 14px; cursor: pointer; user-select: none; transition: background 0.15s ease, color 0.15s ease; }
+  #theme-dark:checked  ~ .theme-switch__pill label[for="theme-dark"],
+  #theme-light:checked ~ .theme-switch__pill label[for="theme-light"] { background: var(--accent-tint); color: var(--accent-soft); }
+
+  /* ───────────── Header ───────────── */
+  header.doc { padding-bottom: var(--s7); margin-bottom: var(--s8); border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); display: inline-flex; align-items: center; gap: var(--s3);
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent); display: inline-block; }
+  h1.title {
+    font-family: var(--display);
+    font-size: clamp(38px, 6vw, 60px);
+    font-weight: 700; letter-spacing: -0.025em; line-height: 1.02;
+    margin: var(--s5) 0 var(--s4); color: var(--paper); max-width: 17ch;
+  }
+  .lede { font-size: clamp(17px, 2.2vw, 19px); color: var(--paper-dim); max-width: 66ch; line-height: 1.6; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: var(--s6); margin-top: var(--s6); }
+  .meta-row .k { display: block; margin-bottom: 4px; }
+  .meta-row .v { font-size: 15px; color: var(--paper); }
+
+  .stats { display: flex; gap: clamp(20px, 4vw, 44px); margin-top: var(--s7); flex-wrap: wrap; }
+  .stat .num { font-family: var(--display); font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat.crit .num { color: var(--crit); }
+  .stat.imp .num  { color: var(--imp); }
+  .stat.opp .num  { color: var(--opp); }
+  .stat .lbl { margin-top: var(--s2); }
+  .stat a { color: inherit; text-decoration: none; }
+  .stat a:hover .num { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+  /* ───────────── Section scaffolding ───────────── */
+  section { margin-bottom: var(--s9); }
+  .sec-index { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; color: var(--accent-soft); }
+  h2.section-title {
+    font-family: var(--display);
+    font-size: clamp(24px, 3.4vw, 32px);
+    font-weight: 600; letter-spacing: -0.02em; line-height: 1.1;
+    margin: var(--s2) 0 var(--s4); color: var(--paper);
+  }
+  .section-sub { color: var(--paper-dim); max-width: 74ch; margin: 0 0 var(--s6); }
+  .section-sub em { color: var(--paper); font-style: italic; }
+
+  /* ───────────── Overall assessment ───────────── */
+  .assessment { border-top: 1px solid var(--line); padding-top: var(--s6); }
+  .assessment .mono-label { color: var(--accent-soft); }
+  .assessment p { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2.8vw, 26px); line-height: 1.42; letter-spacing: -0.01em; color: var(--paper); max-width: 34ch; margin: var(--s4) 0 0; }
+  .assessment p em { font-style: italic; color: var(--accent-soft); }
+
+  /* ───────────── Lens summary table ───────────── */
+  .lens-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); }
+  .lens-table th, .lens-table td { padding: var(--s4) var(--s5); text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .lens-table tr:last-child td { border-bottom: none; }
+  .lens-table thead th { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); font-weight: 500; }
+  .lens-table tbody tr:hover { background: oklch(0.95 0.01 255 / 0.018); }
+  .lens-name { font-weight: 600; color: var(--paper); width: 28%; }
+  .lens-name .who { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; font-size: 13.5px; }
+  .lens-name .weight { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-soft); }
+  .lens-read { color: var(--paper-dim); }
+  .lens-read em { color: var(--paper); font-style: italic; }
+  .verdict { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+  .verdict::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .v-strong  { color: var(--strong); }  .v-strong::before  { background: var(--strong); }
+  .v-concern { color: var(--concern); } .v-concern::before { background: var(--concern); }
+  .v-problem { color: var(--problem); } .v-problem::before { background: var(--problem); }
+  .v-mixed   { color: var(--muted); }   .v-mixed::before   { background: var(--muted); }
+
+  /* ───────────── Timing-budget diagram ───────────── */
+  .timing-grid { display: grid; grid-template-columns: 1fr 320px; gap: clamp(28px, 5vw, 56px); align-items: start; }
+  @media (max-width: 860px) { .timing-grid { grid-template-columns: 1fr; } }
+  .timing-figure { width: 100%; height: auto; }
+  .timing-key h4 { margin: 0 0 var(--s4); }
+  .key-list { list-style: none; margin: 0 0 var(--s6); padding: 0; display: grid; gap: 2px; }
+  .key-list li { display: grid; grid-template-columns: 22px 1fr auto; align-items: baseline; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .key-list li:last-child { border-bottom: none; }
+  .key-list .kn { font-family: var(--mono); font-size: 12px; color: var(--paper); font-variant-numeric: tabular-nums; }
+  .key-list .ka { color: var(--paper-dim); }
+  .key-list .kt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+  .kt.good { color: var(--t-good); }
+  .kt.mid  { color: var(--t-mid); }
+  .kt.slow { color: var(--t-slow); }
+  .kt.none { color: var(--faint); }
+  .zone-defs { display: grid; gap: var(--s3); margin-top: var(--s5); }
+  .zone-def { display: grid; grid-template-columns: 12px 1fr; gap: var(--s3); align-items: start; }
+  .zone-def .dot { width: 11px; height: 11px; border-radius: 50%; margin-top: 6px; }
+  .zone-def .zt { font-weight: 600; color: var(--paper); }
+  .zone-def .zd { font-size: 13.5px; color: var(--muted); }
+  .whats-off { margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--line); }
+  .whats-off .mono-label { color: var(--accent-soft); }
+  .whats-off p { margin: var(--s2) 0 0; color: var(--paper-dim); font-size: 14px; max-width: 60ch; }
+
+  /* ───────────── Per-lens sections ───────────── */
+  .lens-sec { margin-bottom: var(--s9); padding-top: var(--s6); border-top: 1px solid var(--line); }
+  .lens-sec__head { display: flex; align-items: baseline; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s2); }
+  .lens-sec__head h3 { font-family: var(--display); font-size: clamp(22px, 3vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin: 0; color: var(--paper); }
+  .lens-sec__weight { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); border: 1px solid var(--line-strong); border-radius: 100px; padding: 4px 10px; }
+  .lens-sec__verdict { margin: 0 0 var(--s6); }
+
+  .lens-block { margin: var(--s6) 0; }
+  .lens-block > .mono-label { display: block; margin-bottom: var(--s4); }
+  .lens-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); max-width: 78ch; }
+  .lens-list li { display: grid; grid-template-columns: 22px 1fr; gap: var(--s2); align-items: start; color: var(--paper-dim); }
+  .lens-list .mk { font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+  .lens-list.good .mk { color: var(--strong); }
+  .lens-list.opp .mk  { color: var(--accent-soft); }
+  .lens-list li em { color: var(--paper); font-style: italic; }
+
+  .lens-take { margin-top: var(--s6); background: var(--surface-2); border-radius: 10px; padding: var(--s5); }
+  .lens-take .mono-label { color: var(--accent-soft); display: block; margin-bottom: var(--s2); }
+  .lens-take p { margin: 0; color: var(--paper); max-width: 70ch; }
+
+  .lens-empty { font-style: italic; color: var(--faint); padding: var(--s3) 0; }
+
+  /* ───────────── Finding rows (prose + live demo card) ───────────── */
+  .findings { display: flex; flex-direction: column; gap: var(--s5); }
+  .finding-row { display: grid; grid-template-columns: 1fr 380px; gap: clamp(24px, 3vw, 36px); align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(22px, 3vw, 30px); }
+  .finding-row[data-sev="crit"] { border-color: var(--crit-tint); }
+  @media (max-width: 860px) { .finding-row { grid-template-columns: 1fr; } }
+
+  .find-tags { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-bottom: var(--s3); }
+  .severity { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; padding: 4px 9px; border-radius: 100px; }
+  .severity.crit { background: var(--crit-tint); color: var(--crit); }
+  .severity.imp  { background: var(--imp-tint);  color: var(--imp); }
+  .severity.opp  { background: var(--opp-tint);  color: var(--opp); }
+  .lens-chip { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 4px 9px; border: 1px solid var(--line-strong); border-radius: 100px; }
+  .find-title { font-family: var(--display); font-size: clamp(19px, 2.4vw, 23px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.22; margin: 0 0 var(--s4); color: var(--paper); }
+  .find-body { display: grid; gap: var(--s4); }
+  .find-body p { margin: 0; color: var(--paper-dim); }
+  .find-body p em { color: var(--paper); font-style: italic; }
+  .find-body .label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 3px; }
+  .fix { background: var(--surface-2); border-radius: 8px; padding: var(--s4) var(--s5); }
+  .fix .label { color: var(--accent-soft); }
+  .fix p { color: var(--paper); }
+  .find-loc { font-size: 13px; }
+
+  /* ───────────── Demo card (the centerpiece) ───────────── */
+  .demo { position: relative; align-self: start; position: sticky; top: var(--s5); }
+  @media (max-width: 860px) { .demo { position: static; } }
+  .demo__bar { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s3); }
+  .demo__meta { min-width: 0; }
+  .demo__title { display: block; font-size: 13.5px; font-weight: 600; color: var(--paper); line-height: 1.3; }
+  .demo__timing { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .demo__controls { display: flex; align-items: center; gap: var(--s3); flex-shrink: 0; }
+  .demo__loop { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+
+  /* segmented Auto/Light/Dark stage toggle (pure CSS).
+     Auto = follow global theme via theme tokens. Light/Dark = locked overrides. */
+  .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 100px; overflow: hidden; }
+  .seg label { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 4px 9px; cursor: pointer; user-select: none; transition: background 0.15s ease, color 0.15s ease; }
+  .demo input[id$="-a"]:checked ~ .demo__bar .seg label[for$="-a"],
+  .demo input[id$="-l"]:checked ~ .demo__bar .seg label[for$="-l"],
+  .demo input[id$="-d"]:checked ~ .demo__bar .seg label[for$="-d"] { background: var(--accent-tint); color: var(--accent-soft); }
+
+  .demo__stage {
+    /* AUTO default — stage uses the report's elevated surface, follows theme */
+    --st-bg: var(--surface-2);
+    --st-fg: var(--paper);
+    --st-line: var(--line-strong);
+    --st-dim: color-mix(in oklch, var(--paper) 55%, transparent);
+    background: var(--st-bg); color: var(--st-fg);
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: var(--s6) var(--s5); min-height: 168px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  /* Locked Light: hardcoded light, regardless of report theme */
+  .demo input[id$="-l"]:checked ~ .demo__stage {
+    --st-bg: oklch(0.985 0.003 255);
+    --st-fg: oklch(0.180 0.006 255);
+    --st-line: oklch(0.180 0.010 255 / 0.18);
+    --st-dim: oklch(0.180 0.010 255 / 0.45);
+  }
+  /* Locked Dark: hardcoded dark, regardless of report theme */
+  .demo input[id$="-d"]:checked ~ .demo__stage {
+    --st-bg: oklch(0.180 0.006 255);
+    --st-fg: oklch(0.985 0.003 255);
+    --st-line: oklch(0.985 0.010 255 / 0.18);
+    --st-dim: oklch(0.985 0.010 255 / 0.50);
+  }
+
+  /* generic demo primitives, themed by the stage vars
+     (intentionally follow --st-fg/--st-bg, NOT the page accent — so they
+     contrast correctly even when a stage is locked to a different theme
+     than the page). */
+  .ui-btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 18px; border-radius: 8px; background: var(--st-fg); color: var(--st-bg); font-family: var(--sans); font-size: 13px; font-weight: 600; }
+  .ui-card { background: var(--st-bg); border: 1px solid var(--st-line); border-radius: 10px; padding: 14px 16px; min-width: 180px; box-shadow: 0 8px 24px oklch(0 0 0 / 0.12); }
+  .ui-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--st-fg); }
+  .ui-check { width: 22px; height: 22px; border-radius: 7px; background: var(--st-fg); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ui-check svg { width: 13px; height: 13px; stroke: var(--st-bg); }
+  .ui-num { font-family: var(--display); font-size: 34px; font-weight: 700; color: var(--st-fg); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .ui-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--st-dim); }
+  /* milestone badge + sparks read off stage tokens (--st-fg disc, --st-bg ink),
+     set inline on the elements — same contract as every other stage primitive,
+     never --accent, correct in any locked stage. */
+
+  /* ───────────── Combined recommendations ───────────── */
+  .rec { margin-bottom: var(--s7); }
+  .rec .tier-label { display: flex; align-items: center; gap: var(--s4); margin: 0 0 var(--s4); }
+  .rec .tier-label .mono-label { white-space: nowrap; }
+  .rec .tier-label .rule { height: 1px; background: var(--line); flex: 1; }
+  .rec .tier-label .count { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+  .rec.crit .mono-label { color: var(--crit); }
+  .rec.imp  .mono-label { color: var(--imp); }
+  .rec.opp  .mono-label { color: var(--opp); }
+  .rec-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 14px; }
+  .rec-table th, .rec-table td { text-align: left; padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); vertical-align: top; }
+  .rec-table tr:last-child td { border-bottom: none; }
+  .rec-table thead th { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); font-weight: 500; }
+  .rec-table td:first-child { color: var(--paper); }
+  .rec-table td:nth-child(2) { white-space: nowrap; }
+  .rec-table td { color: var(--paper-dim); }
+
+  /* ───────────── Reference summary (closing) ───────────── */
+  .ref-summary { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(24px, 4vw, 40px); }
+  .ref-summary .big { font-family: var(--display); font-size: clamp(18px, 2.4vw, 22px); font-weight: 600; letter-spacing: -0.015em; color: var(--paper); margin: var(--s2) 0 0; }
+  .ref-summary .why { color: var(--paper-dim); margin: var(--s3) 0 var(--s6); max-width: 64ch; }
+  .ref-lean { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+  .ref-lean li { display: grid; grid-template-columns: 130px 1fr; gap: var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--line); color: var(--paper-dim); font-size: 14px; }
+  .ref-lean .nm { font-weight: 600; color: var(--paper); }
+
+  footer.doc { margin-top: var(--s8); padding-top: var(--s5); border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s3); }
+
+  /* ───────────── Narrow screens ───────────── */
+  @media (max-width: 600px) {
+    .lens-table { display: block; padding: var(--s2) var(--s4); }
+    .lens-table thead { display: none; }
+    .lens-table tbody, .lens-table tr, .lens-table td { display: block; }
+    .lens-table tr { padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
+    .lens-table tr:last-child { border-bottom: none; }
+    .lens-table td { padding: 0; border: none; }
+    .lens-table .lens-name { width: auto; margin-bottom: var(--s2); }
+    .lens-table .verdict { margin-bottom: var(--s2); }
+    .ref-lean li { grid-template-columns: 1fr; gap: var(--s1); }
+  }
+
+/* ───────────── Per-finding demo targets (static defaults) ───────────── */
+
+/* 1 · ambient scene at rest */
+.d1-scene { position: relative; width: 132px; height: 132px; }
+.d1-plate { position: absolute; left: 10px; right: 10px; bottom: 16px; height: 34px; border-radius: 50%; background: var(--st-line); }
+.d1-candle { position: absolute; left: 50%; bottom: 38px; width: 16px; height: 52px; margin-left: -8px; border-radius: 5px; background: var(--st-fg); }
+.d1-flame { position: absolute; left: 50%; top: -20px; width: 14px; height: 20px; margin-left: -7px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: var(--st-fg); transform-origin: 50% 100%; }
+
+/* 2 · clipped card reveal */
+.demo-2__mt { width: 100%; max-width: 280px; }
+.d2-card { width: 100%; background: var(--st-bg); border: 1px solid var(--st-line); border-radius: 14px; padding: 18px 18px 16px; text-align: left; }
+.d2-kicker { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--st-dim); }
+.d2-title { font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.15; margin: 8px 0 14px; color: var(--st-fg); }
+.d2-reveal { overflow: hidden; }
+.d2-line { display: block; font-size: 13px; line-height: 1.45; color: var(--st-fg); }
+
+/* 3 · skeleton to cake */
+.d3-stage { position: relative; width: 160px; height: 150px; }
+.d3-skeleton { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; opacity: 0; }
+.d3-skel-plate { position: absolute; bottom: 18px; width: 122px; height: 24px; border: 1.5px dashed var(--st-line); border-radius: 50%; }
+.d3-skel-tier { width: 84px; height: 58px; border: 1.5px dashed var(--st-line); border-radius: 12px; margin-bottom: 22px; }
+.d3-skel-label { position: absolute; top: 22px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--st-dim); }
+.d3-scene { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; opacity: 1; }
+
+/* 4 · blowout choreography */
+.demo-4__mt { text-align: center; }
+.d4-cake { display: flex; flex-direction: column; align-items: center; }
+.d4-candles { display: flex; align-items: flex-end; justify-content: center; gap: 18px; height: 52px; }
+.d4-candle { position: relative; width: 10px; height: 34px; border-radius: 3px; background: var(--st-fg); transform-origin: 50% 100%; }
+.d4-flame { position: absolute; left: 50%; top: -15px; width: 10px; height: 16px; margin-left: -5px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: var(--st-fg); transform-origin: 50% 100%; opacity: 0; transform: scaleY(0) translateY(-3px); filter: blur(3px); }
+.d4-smoke { position: absolute; left: 50%; top: -17px; width: 2px; height: 14px; margin-left: -1px; border-radius: 99px; background: var(--st-dim); opacity: 0; transform-origin: 50% 100%; }
+.d4-tier { position: relative; width: 190px; height: 40px; border-radius: 12px 12px 14px 14px; background: var(--st-line); }
+.d4-icing { position: absolute; top: -4px; left: 0; right: 0; height: 10px; border-radius: 8px; background: var(--st-fg); opacity: 0.24; }
+.d4-wish { margin-top: 14px; font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--st-fg); opacity: 1; transform: none; }
+
+/* 5 · intro exit to world */
+.d5-stage { position: relative; width: 280px; max-width: 100%; height: 150px; border-radius: 12px; overflow: hidden; background: var(--st-bg); border: 1px solid var(--st-line); }
+.d5-world { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; opacity: 1; }
+.d5-kicker { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--st-dim); }
+.d5-title { font-family: var(--display); font-size: 23px; font-weight: 700; line-height: 1.05; text-align: center; color: var(--st-fg); }
+.d5-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in oklch, var(--st-fg) 7%, var(--st-bg)); opacity: 0; }
+.d5-overlay-title { font-size: 13px; font-weight: 600; color: var(--st-fg); }
+
+/* 6 · origin-aware menu */
+.d6-wrap { width: 240px; max-width: 100%; }
+.d6-trigger { margin-left: auto; width: 38px; height: 38px; border-radius: 999px; background: var(--st-fg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.d6-trigger span { width: 14px; height: 2px; border-radius: 2px; background: var(--st-bg); }
+.d6-menu { margin-top: 6px; border-radius: 12px; background: var(--st-bg); border: 1px solid var(--st-line); padding: 6px; box-shadow: 0 12px 26px oklch(0 0 0 / 0.16); transform-origin: top right; }
+.d6-item { font-size: 12px; padding: 8px 10px; border-radius: 8px; color: var(--st-fg); }
+.d6-item + .d6-item { margin-top: 2px; }
+.d6-item--soon { color: var(--st-dim); }
+.d6-item--soon span { font-family: var(--mono); font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; margin-left: 4px; }
+
+/* 7 · player collapse */
+.d7-wrap { position: relative; width: 260px; max-width: 100%; height: 56px; }
+.d7-pill { position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-radius: 999px; background: var(--st-bg); border: 1px solid var(--st-line); box-shadow: 0 10px 22px oklch(0 0 0 / 0.14); opacity: 0; transform: scale(0.98); transform-origin: bottom left; }
+.d7-play { width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 11px solid var(--st-fg); margin-left: 2px; }
+.d7-eq { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
+.d7-eq i { display: block; width: 3px; height: 8px; border-radius: 2px; background: var(--st-dim); }
+.d7-eq i:nth-child(2) { height: 14px; }
+.d7-eq i:nth-child(3) { height: 10px; }
+.d7-label { font-size: 12px; color: var(--st-fg); }
+.d7-bubble { position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; border-radius: 999px; background: var(--st-fg); color: var(--st-bg); display: grid; place-items: center; font-size: 18px; opacity: 1; transform: scale(1); transform-origin: bottom left; }
+
+/* 8 · transform meter */
+.d8-meter { width: 240px; max-width: 100%; }
+.d8-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--st-dim); margin-bottom: 8px; }
+.d8-track { height: 8px; border-radius: 99px; background: var(--st-line); overflow: hidden; }
+.d8-fill { width: 100%; height: 100%; border-radius: 99px; background: var(--st-fg); transform-origin: left center; transform: scaleX(0.65); }
+
+/* ───────────── The report's only animated elements: the demo cards ───────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .lens-table tbody tr, .finding-row { transition: border-color 0.2s ease; }
+
+  /* 1 · ambient scene: one finite appearance, then rest */
+  @keyframes m1 {
+    0%   { opacity: 0; transform: scale(0.7); }
+    60%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .demo-1__mt .d1-flame { animation: m1 3s cubic-bezier(0.22,1,0.36,1) infinite; }
+
+  /* 2 · clip-path card reveal */
+  @keyframes m2 {
+    0%   { clip-path: inset(0 0 100% 0); opacity: 0; transform: translateY(6px); }
+    60%  { clip-path: inset(0 0 0 0);    opacity: 1; transform: translateY(0); }
+    100% { clip-path: inset(0 0 0 0);    opacity: 1; transform: translateY(0); }
+  }
+  .demo-2__mt .d2-reveal { animation: m2 3s cubic-bezier(0.22,1,0.36,1) infinite; }
+
+  /* 3 · skeleton out, cake in */
+  @keyframes m3out {
+    0%   { opacity: 1; }
+    40%  { opacity: 1; }
+    60%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @keyframes m3in {
+    0%   { opacity: 0; transform: scale(0.98); filter: blur(3px); }
+    60%  { opacity: 1; transform: scale(1);    filter: blur(0); }
+    100% { opacity: 1; transform: scale(1);    filter: blur(0); }
+  }
+  .demo-3__mt .d3-skeleton { animation: m3out 3s ease-out infinite; }
+  .demo-3__mt .d3-scene    { animation: m3in 3s cubic-bezier(0.22,1,0.36,1) infinite; }
+
+  /* 4 · candle extinguish, smoke, wish reveal */
+  @keyframes m4flame {
+    0%   { opacity: 1; transform: scaleY(1) translateY(0);    filter: blur(0); }
+    25%  { opacity: 1; transform: scaleY(1) translateY(0);    filter: blur(0); }
+    40%  { opacity: 0; transform: scaleY(0) translateY(-3px); filter: blur(3px); }
+    100% { opacity: 0; transform: scaleY(0) translateY(-3px); filter: blur(3px); }
+  }
+  @keyframes m4smoke {
+    0%, 35% { opacity: 0; transform: translateY(0) scaleY(0.6); }
+    45%     { opacity: 0.55; }
+    70%     { opacity: 0; transform: translateY(-16px) scaleY(1.5); }
+    100%    { opacity: 0; transform: translateY(-16px) scaleY(1.5); }
+  }
+  @keyframes m4wish {
+    0%, 35% { opacity: 0; transform: scale(0.94) translateY(6px); }
+    60%     { opacity: 1; transform: scale(1) translateY(0); }
+    100%    { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .demo-4__mt .d4-flame { animation: m4flame 3s cubic-bezier(0.22,1,0.36,1) infinite; }
+  .demo-4__mt .d4-smoke { animation: m4smoke 3s ease-out infinite; }
+  .demo-4__mt .d4-wish  { animation: m4wish 3s cubic-bezier(0.22,1,0.36,1) infinite; }
+
+  /* 5 · intro overlay out, world in */
+  @keyframes m5overlay {
+    0%   { opacity: 1; transform: scale(1);    filter: blur(0); }
+    40%  { opacity: 0; transform: scale(1.02); filter: blur(2px); }
+    100% { opacity: 0; transform: scale(1);    filter: blur(0); }
+  }
+  @keyframes m5world {
+    0%   { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+    55%  { opacity: 1; transform: translateY(0);   filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0);   filter: blur(0); }
+  }
+  .demo-5__mt .d5-overlay { animation: m5overlay 3s ease-out infinite; }
+  .demo-5__mt .d5-world   { animation: m5world 3s cubic-bezier(0.22,1,0.36,1) infinite; }
+
+  /* 6 · origin-aware menu reveal */
+  @keyframes m6 {
+    0%   { opacity: 0; transform: scale(0.96) translateY(-6px); filter: blur(3px); }
+    60%  { opacity: 1; transform: scale(1) translateY(0);      filter: blur(0); }
+    100% { opacity: 1; transform: scale(1) translateY(0);      filter: blur(0); }
+  }
+  .demo-6__mt .d6-menu { animation: m6 3s cubic-bezier(0.22,1,0.36,1) infinite; }
+
+  /* 7 · pill collapses, bubble arrives */
+  @keyframes m7pill {
+    0%   { opacity: 1; transform: scale(1); }
+    40%  { opacity: 0; transform: scale(0.98); }
+    100% { opacity: 0; transform: scale(0.98); }
+  }
+  @keyframes m7bubble {
+    0%, 25% { opacity: 0; transform: scale(0.96); }
+    50%     { opacity: 1; transform: scale(1); }
+    100%    { opacity: 1; transform: scale(1); }
+  }
+  .demo-7__mt .d7-pill   { animation: m7pill 3s ease-out infinite; }
+  .demo-7__mt .d7-bubble { animation: m7bubble 3s cubic-bezier(0.22,1,0.36,1) infinite; }
+
+  /* 8 · level changes via scaleX, never width */
+  @keyframes m8 {
+    0%   { transform: scaleX(0.10); }
+    20%  { transform: scaleX(0.80); }
+    40%  { transform: scaleX(0.45); }
+    60%  { transform: scaleX(0.72); }
+    80%  { transform: scaleX(0.55); }
+    100% { transform: scaleX(0.65); }
+  }
+  .demo-8__mt .d8-fill { animation: m8 3s linear infinite; }
+}
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo__loop { display: none; }
+    [class*="__mt"], [class*="__mt"] * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="theme-switch" role="radiogroup" aria-label="Report theme">
+    <input class="vh" type="radio" name="theme" id="theme-dark" checked>
+    <input class="vh" type="radio" name="theme" id="theme-light">
+    <div class="theme-switch__pill">
+      <label for="theme-dark">Dark</label>
+      <label for="theme-light">Light</label>
+    </div>
+  </div>
+
+  <header class="doc">
+    <div class="eyebrow">Motion audit · design-motion-principles</div>
+    <h1 class="title">Gressia's Birthday Wonderland — finish the moments that already exist</h1>
+    <p class="lede">
+      A pass over the opening, greeting card, 3D cake, navigation and music player — read through three lenses
+      weighted for a personal, playful, mobile-first birthday story.
+    </p>
+    <div class="meta-row">
+      <div><span class="mono-label k">What it is</span><span class="v">Personal birthday story site · single page, mobile-first</span></div>
+      <div><span class="mono-label k">Stack</span><span class="v">React 18 · Vite · Motion · R3F/three · Tailwind</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">12</div><div class="mono-label lbl">Findings</div></div>
+      <div class="stat crit"><a href="#rec-crit"><div class="num">3</div><div class="mono-label lbl">Critical</div></a></div>
+      <div class="stat imp"><a href="#rec-imp"><div class="num">5</div><div class="mono-label lbl">Important</div></a></div>
+      <div class="stat opp"><a href="#rec-opp"><div class="num">4</div><div class="mono-label lbl">Opportunities</div></a></div>
+    </div>
+  </header>
+
+  <section class="assessment">
+    <span class="mono-label">Overall</span>
+    <p>
+      The site has taste and restraint — maybe more than most birthday pages. But its motion is <em>half-built</em>:
+      state changes snap, the candle blowout is a series of cuts, and reduced-motion only reaches CSS. Fix the
+      layout animations and the accessibility gap first, then finish the two moments that carry the story: the
+      candles and the step through the opening.
+    </p>
+  </section>
+
+  <section>
+    <div class="sec-index">01</div>
+    <h2 class="section-title">How each practitioner reads the motion</h2>
+    <p class="section-sub">
+      Three lenses, weighted for this context — a personal narrative where delight is the point, but the utility
+      controls still need to feel quick and finished. The read is what each would push on hardest today.
+    </p>
+    <table class="lens-table">
+      <thead><tr><th>Lens</th><th>Verdict</th><th>One-line read</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="lens-name">Production Polish <span class="who">Jakub Krehel</span><span class="weight">Primary</span></td>
+          <td><span class="verdict v-problem">Problem</span></td>
+          <td class="lens-read">The restraint is right; five state changes are <em>half-built</em>, and two animations use layout properties instead of compositor ones.</td>
+        </tr>
+        <tr>
+          <td class="lens-name">Experimentation &amp; Delight <span class="who">Jhey Tompkins</span><span class="weight">Secondary</span></td>
+          <td><span class="verdict v-mixed">Mixed</span></td>
+          <td class="lens-read">The candle, confetti and 3D scene have life, but the blowout and the intro handoff — the two story beats — are hard cuts.</td>
+        </tr>
+        <tr>
+          <td class="lens-name">Restraint &amp; Speed <span class="who">Emil Kowalski</span><span class="weight">Selective</span></td>
+          <td><span class="verdict v-concern">Concern</span></td>
+          <td class="lens-read">Press feedback and scroll behavior are correctly restrained; the nav and player have no transition, and the level meter animates width every frame.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="sec-index">02</div>
+    <h2 class="section-title">Where the timings land</h2>
+    <p class="section-sub">
+      Duration is a budget. On a slow, playful narrative page, 300ms can be right. A 300ms reveal that animates
+      <em>height</em> is not. Each dot is a transition that exists today; the hollow marker is a state change that
+      has none.
+    </p>
+    <div class="timing-grid">
+      <svg class="timing-figure" viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Duration scale from 0 to 600 milliseconds showing where the site's transitions fall across instant, responsive, deliberate and sluggish zones">
+        <style>
+          .tf-track-stop-good { stop-color: var(--t-good); }
+          .tf-track-stop-mid  { stop-color: var(--t-mid); }
+          .tf-track-stop-slow { stop-color: var(--t-slow); }
+          .tf-track-stroke { stroke: var(--line-strong); }
+          .tf-grid { stroke: var(--line-strong); }
+          .tf-axis { fill: var(--faint); }
+          .tf-freq { fill: var(--muted); }
+          .tf-bracket { stroke: var(--faint); fill: none; }
+          .tf-zone-good { fill: var(--t-good); }
+          .tf-zone-mid  { fill: var(--t-mid); }
+          .tf-zone-slow { fill: var(--t-slow); }
+          .tf-dot-good  { fill: var(--t-good); }
+          .tf-dot-mid   { fill: var(--t-mid); }
+          .tf-dot-slow  { fill: var(--t-slow); }
+          .tf-dot-text  { fill: oklch(0.165 0.006 255); }
+          .tf-missing-ring { stroke: var(--faint); }
+          .tf-missing-text { fill: var(--muted); }
+        </style>
+        <defs>
+          <linearGradient id="track" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%"   class="tf-track-stop-good" stop-opacity="0.30"/>
+            <stop offset="50%"  class="tf-track-stop-good" stop-opacity="0.22"/>
+            <stop offset="58%"  class="tf-track-stop-mid"  stop-opacity="0.26"/>
+            <stop offset="83%"  class="tf-track-stop-mid"  stop-opacity="0.26"/>
+            <stop offset="90%"  class="tf-track-stop-slow" stop-opacity="0.36"/>
+            <stop offset="100%" class="tf-track-stop-slow" stop-opacity="0.42"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="40" y="118" width="600" height="58" rx="10" fill="url(#track)" class="tf-track-stroke"/>
+
+        <g class="tf-grid" stroke-dasharray="2 5">
+          <line x1="140" y1="112" x2="140" y2="182"/>
+          <line x1="340" y1="112" x2="340" y2="182"/>
+          <line x1="540" y1="112" x2="540" y2="182"/>
+        </g>
+
+        <g font-family="Geist Mono, monospace" font-size="11" class="tf-axis" text-anchor="middle" font-variant-numeric="tabular-nums">
+          <text x="40"  y="204">0</text>
+          <text x="140" y="204">100</text>
+          <text x="340" y="204">300</text>
+          <text x="540" y="204">500</text>
+          <text x="636" y="204" text-anchor="end">600ms</text>
+        </g>
+
+        <g font-family="Geist Mono, monospace" font-size="9.5" letter-spacing="1.6">
+          <text x="90"  y="106" text-anchor="middle" class="tf-zone-good">INSTANT</text>
+          <text x="240" y="106" text-anchor="middle" class="tf-zone-good">RESPONSIVE</text>
+          <text x="440" y="106" text-anchor="middle" class="tf-zone-mid">DELIBERATE</text>
+          <text x="592" y="106" text-anchor="middle" class="tf-zone-slow">SLUGGISH</text>
+        </g>
+
+        <circle cx="40" cy="147" r="11" fill="none" class="tf-missing-ring" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text x="40" y="151" font-family="Geist Mono, monospace" font-size="11" font-weight="600" text-anchor="middle" class="tf-missing-text">5</text>
+
+        <g font-family="Geist Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">
+          <circle cx="190" cy="147" r="12" class="tf-dot-good"/><text x="190" y="151" class="tf-dot-text">1</text>
+          <circle cx="340" cy="125" r="10" class="tf-dot-mid"/><text x="340" y="129" class="tf-dot-text">2</text>
+          <circle cx="340" cy="147" r="10" class="tf-dot-mid"/><text x="340" y="151" class="tf-dot-text">3</text>
+          <circle cx="340" cy="169" r="10" class="tf-dot-mid"/><text x="340" y="173" class="tf-dot-text">4</text>
+        </g>
+
+        <path class="tf-bracket" stroke-width="1" d="M340 218 L340 224 L340 230"/>
+        <text x="340" y="244" font-family="Public Sans, sans-serif" font-size="11" text-anchor="middle" class="tf-freq">Motion defaults stack here</text>
+      </svg>
+
+      <div class="timing-key">
+        <h4 class="mono-label">The transitions</h4>
+        <ol class="key-list">
+          <li><span class="kn">1</span><span class="ka">Button press</span><span class="kt good">150ms</span></li>
+          <li><span class="kn">2</span><span class="ka">Opening exit</span><span class="kt mid">300ms</span></li>
+          <li><span class="kn">3</span><span class="ka">Greeting reveal (height)</span><span class="kt mid">300ms</span></li>
+          <li><span class="kn">4</span><span class="ka">Wish message enter</span><span class="kt mid">300ms</span></li>
+          <li><span class="kn">5</span><span class="ka">Five state changes</span><span class="kt none">none</span></li>
+        </ol>
+
+        <div class="zone-defs">
+          <div class="zone-def"><span class="dot" style="background:var(--t-good)"></span><div><span class="zt">Instant / Responsive</span> · 0–300ms — <span class="zd">where utility motion belongs. Taps, toggles, menus, hovers.</span></div></div>
+          <div class="zone-def"><span class="dot" style="background:var(--t-mid)"></span><div><span class="zt">Deliberate</span> · 300–500ms — <span class="zd">earned by large surfaces and narrative beats: the opening, the card, the cake.</span></div></div>
+          <div class="zone-def"><span class="dot" style="background:var(--t-slow)"></span><div><span class="zt">Sluggish</span> · 500ms+ — <span class="zd">reserved for rare cinematic moments, never utility.</span></div></div>
+        </div>
+
+        <div class="whats-off">
+          <span class="mono-label">What's off</span>
+          <p>The three 300ms dots are Motion's default duration. That's fine for the opening; it's the shape that's wrong elsewhere — the greeting animates height, and the wish has no exit. The real gap is the hollow marker: five state changes happen at 0ms. Continuous loops (equalizer, candle flicker, cake bob, auto-orbit) aren't transitions and aren't plotted — they're the ones that most need a reduced-motion path.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="lens-sec">
+    <div class="sec-index">03</div>
+    <div class="lens-sec__head">
+      <h3>Jakub Krehel — Production Polish</h3>
+      <span class="lens-sec__weight">Primary lens</span>
+    </div>
+    <p class="lens-sec__verdict"><span class="verdict v-problem">Problem</span></p>
+
+    <div class="lens-block">
+      <span class="mono-label">What's working well</span>
+      <ul class="lens-list good">
+        <li><span class="mk">✓</span><span>The opening is already wrapped in <code>AnimatePresence</code> with an exit — the foundation for a real handoff is there. <code>src/App.jsx:12</code></span></li>
+        <li><span class="mk">✓</span><span>Confetti is a single, brand-coloured one-shot that checks reduced motion before firing. <code>src/utils/confetti.js:3-5</code></span></li>
+        <li><span class="mk">✓</span><span>The 3D cake is lazy-loaded only when in view, with low-power detection, a 2D SVG fallback and an error boundary. <code>src/sections/BirthdayCake.jsx:7,9-18,43,65-71</code></span></li>
+        <li><span class="mk">✓</span><span>Primary tap targets are 44px+ and the floating chrome respects safe-area insets — production care that isn't motion, but sets the bar. <code>src/components/layout/MusicPlayer.jsx:46,49</code> · <code>Navigation.jsx:15,23</code></span></li>
+      </ul>
+    </div>
+
+    <div class="lens-block">
+      <span class="mono-label">Issues to address</span>
+      <div class="findings">
+
+        <div class="finding-row" data-sev="crit" id="finding-1">
+          <div class="finding-row__prose">
+            <div class="find-tags"><span class="severity crit">Critical</span><span class="lens-chip">Jakub</span><span class="lens-chip">Emil</span></div>
+            <h4 class="find-title">Reduced motion only reaches CSS — Motion and the 3D scene keep moving</h4>
+            <div class="find-body">
+              <p><span class="label">What</span><code>index.css:7</code> sets <code>animation-duration</code> and <code>transition-duration</code> to <code>.01ms</code> under <code>prefers-reduced-motion: reduce</code>. That covers Tailwind loops and the gummy button, but not Motion's JS-driven animations — the opening exit (<code>BirthdayOpening.jsx:7</code>), the greeting height reveal (<code>GreetingCard.jsx:14</code>) and the wish pop (<code>BirthdayCake.jsx:75</code>) — or the R3F canvas: the cake bob and auto-orbit (<code>BirthdayCake3D.jsx:39,61</code>) and the flame flicker (<code>:20</code>) run regardless.</p>
+              <p><span class="label">Why it matters</span>A user who asked for less motion still gets a perpetually bobbing, auto-rotating cake and JS transitions. A CSS-only guard gives false confidence: the ambient loops are exactly the continuous motion <code>reduce</code> exists to stop, and there is no pause control for them.</p>
+              <div class="fix"><p><span class="label">Recommended motion</span>Wrap the app in <code>&lt;MotionConfig reducedMotion="user"&gt;</code> (or read <code>useReducedMotion()</code> in each component). In the 3D scene, read the preference once and set <code>autoRotate={!reduce}</code>, freeze the bob and flame at their lit state, and skip <code>Sparkles</code>. Keep the final lit/unlit visual intact — reduced motion should remove the movement, not the meaning. Confetti already handles this correctly. Also add <code>animation-iteration-count: 1</code> to the global CSS guard.</p></div>
+              <p class="find-loc"><code>src/styles/index.css:7</code> · <code>src/components/3d/BirthdayCake3D.jsx:20,39,61</code> · <code>src/sections/BirthdayOpening.jsx:7</code></p>
+            </div>
+          </div>
+          <div class="demo">
+            <input class="vh" type="radio" name="st1" id="st1-a" checked>
+            <input class="vh" type="radio" name="st1" id="st1-l">
+            <input class="vh" type="radio" name="st1" id="st1-d">
+            <div class="demo__bar">
+              <div class="demo__meta"><span class="demo__title">Ambient scene: finite, then rest</span><span class="demo__timing">180ms once · no loop</span></div>
+              <div class="demo__controls">
+                <div class="seg"><label for="st1-a">Auto</label><label for="st1-l">Light</label><label for="st1-d">Dark</label></div>
+                <span class="demo__loop">↻</span>
+              </div>
+            </div>
+            <div class="demo__stage">
+              <div class="demo-1__mt">
+                <div class="d1-scene" aria-hidden="true">
+                  <span class="d1-plate"></span>
+                  <span class="d1-candle"><span class="d1-flame"></span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="finding-row" data-sev="crit" id="finding-2">
+          <div class="finding-row__prose">
+            <div class="find-tags"><span class="severity crit">Critical</span><span class="lens-chip">Jakub</span><span class="lens-chip">Emil</span></div>
+            <h4 class="find-title">The greeting reveal animates <code>height</code>, so the card reflows every frame</h4>
+            <div class="find-body">
+              <p><span class="label">What</span><code>GreetingCard.jsx:14</code> animates <code>height: 'auto'</code> together with opacity. Height is a layout property: Motion measures and rewrites it on every frame, reflowing the whole section while the hidden line opens and closes.</p>
+              <p><span class="label">Why it matters</span>Layout-driven animation is the most expensive kind and the audit checklist's definition of a critical issue. On the low-end Android target it can jank, and it fights <code>overflow-hidden</code> instead of using the compositor.</p>
+              <div class="fix"><p><span class="label">Recommended motion</span>Reveal with <code>clip-path: inset(0 0 100% 0) → inset(0)</code> plus opacity and a 6px rise, 220ms <code>ease-out</code>. If the line must push content, a <code>grid-template-rows: 0fr → 1fr</code> wrapper is the low-risk fallback. Keep the text in the DOM; don't animate its height.</p></div>
+              <p class="find-loc"><code>src/sections/GreetingCard.jsx:14</code></p>
+            </div>
+          </div>
+          <div class="demo">
+            <input class="vh" type="radio" name="st2" id="st2-a" checked>
+            <input class="vh" type="radio" name="st2" id="st2-l">
+            <input class="vh" type="radio" name="st2" id="st2-d">
+            <div class="demo__bar">
+              <div class="demo__meta"><span class="demo__title">Clip-path card reveal</span><span class="demo__timing">220ms · ease-out</span></div>
+              <div class="demo__controls">
+                <div class="seg"><label for="st2-a">Auto</label><label for="st2-l">Light</label><label for="st2-d">Dark</label></div>
+                <span class="demo__loop">↻</span>
+              </div>
+            </div>
+            <div class="demo__stage">
+              <div class="demo-2__mt">
+                <div class="d2-card">
+                  <div class="d2-kicker">A little note</div>
+                  <div class="d2-title">Happy Sweet Sixteen, Gress!</div>
+                  <div class="d2-reveal"><span class="d2-line">Psst... you are the best little sister in the whole world.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="finding-row" data-sev="imp" id="finding-3">
+          <div class="finding-row__prose">
+            <div class="find-tags"><span class="severity imp">Important</span><span class="lens-chip">Jakub</span></div>
+            <h4 class="find-title">The cake scene snaps from “Baking the cake…” to the canvas</h4>
+            <div class="find-body">
+              <p><span class="label">What</span>The Suspense fallback is a plain paragraph, and the canvas replaces it with no transition (<code>BirthdayCake.jsx:67-69</code>). WebGL detection also starts <code>true</code> and can flip to the 2D fallback after first paint (<code>:46,51</code>) — a second hard swap.</p>
+              <p><span class="label">Why it matters</span>Loading → content is a state change the user is already waiting on. A hard swap makes the wait feel longer and makes the scene feel pasted in; an unstable first render can flash the wrong branch.</p>
+              <div class="fix"><p><span class="label">Recommended motion</span>Keep the square container stable and crossfade: the skeleton fades out while the canvas fades and scales in (<code>opacity</code> + <code>scale .98 → 1</code> + 3px blur, 220ms). Resolve the WebGL capability before first paint, or use the same crossfade for the 2D fallback so either branch arrives the same way.</p></div>
+              <p class="find-loc"><code>src/sections/BirthdayCake.jsx:46,51,64-71</code></p>
+            </div>
+          </div>
+          <div class="demo">
+            <input class="vh" type="radio" name="st3" id="st3-a" checked>
+            <input class="vh" type="radio" name="st3" id="st3-l">
+            <input class="vh" type="radio" name="st3" id="st3-d">
+            <div class="demo__bar">
+              <div class="demo__meta"><span class="demo__title">Skeleton → cake crossfade</span><span class="demo__timing">220ms · ease-out</span></div>
+              <div class="demo__controls">
+                <div class="seg"><label for="st3-a">Auto</label><label for="st3-l">Light</label><label for="st3-d">Dark</label></div>
+                <span class="demo__loop">↻</span>
+              </div>
+            </div>
+            <div class="demo__stage">
+              <div class="demo-3__mt">
+                <div class="d3-stage" aria-hidden="true">
+                  <div class="d3-skeleton">
+                    <span class="d3-skel-plate"></span>
+                    <span class="d3-skel-tier"></span>
+                    <span class="d3-skel-label">Baking…</span>
+                  </div>
+                  <div class="d3-scene">
+                    <svg viewBox="0 0 160 150" width="150" height="140" aria-hidden="true">
+                      <ellipse cx="80" cy="136" rx="60" ry="8" fill="var(--st-line)"/>
+                      <rect x="26" y="94" width="108" height="40" rx="14" fill="var(--st-line)"/>
+                      <rect x="42" y="62" width="76" height="36" rx="12" fill="var(--st-fg)" opacity=".28"/>
+                      <path d="M42 74q9 11 19 0t19 0 19 0 19 0" fill="none" stroke="var(--st-fg)" stroke-width="7" stroke-linecap="round"/>
+                      <rect x="76" y="40" width="8" height="24" rx="4" fill="var(--st-fg)"/>
+                      <ellipse cx="80" cy="34" rx="5" ry="8" fill="var(--st-fg)"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="lens-block">
+      <span class="mono-label">Opportunities</span>
+      <ul class="lens-list opp">
+        <li><span class="mk">💡</span><span>Polish the press/hover vocabulary: <code>gummy-btn</code> uses the default <code>ease</code> for its 150ms press and has no hover elevation. A custom curve (<code>cubic-bezier(0.22,1,0.36,1)</code>) and a 150ms shadow/translate hover would match the rest. <code>src/styles/index.css:4-5</code></span></li>
+      </ul>
+    </div>
+
+    <div class="lens-take">
+      <span class="mono-label">Through Jakub's lens</span>
+      <p>The site already knows what it wants to be; the sentences are just unfinished. Replace the layout reveals with compositor properties, give every state change an exit, and this starts to feel authored rather than assembled.</p>
+    </div>
+  </section>
+<section class="lens-sec">
+    <div class="sec-index">04</div>
+    <div class="lens-sec__head">
+      <h3>Jhey Tompkins — Experimentation &amp; Delight</h3>
+      <span class="lens-sec__weight">Secondary lens</span>
+    </div>
+    <p class="lens-sec__verdict"><span class="verdict v-mixed">Mixed</span></p>
+
+    <div class="lens-block">
+      <span class="mono-label">What's working well</span>
+      <ul class="lens-list good">
+        <li><span class="mk">✓</span><span>Candle flicker, cake bob and sparkles give the scene a pulse — and sparkles only appear while the candles are lit. <code>src/components/3d/BirthdayCake3D.jsx:20-26,39,59</code></span></li>
+        <li><span class="mk">✓</span><span>Confetti marks the three right moments: entering, opening the card and blowing out the candles. <code>BirthdayOpening.jsx:11</code> · <code>GreetingCard.jsx:13</code> · <code>BirthdayCake.jsx:55</code></span></li>
+        <li><span class="mk">✓</span><span>The opening screen is a clear threshold with one primary action and a quiet skip — the narrative starts before the site does. <code>src/sections/BirthdayOpening.jsx:7-12</code></span></li>
+      </ul>
+    </div>
+
+    <div class="lens-block">
+      <span class="mono-label">Issues to address</span>
+      <div class="findings">
+
+        <div class="finding-row" data-sev="imp" id="finding-4">
+          <div class="finding-row__prose">
+            <div class="find-tags"><span class="severity imp">Important</span><span class="lens-chip">Jhey</span><span class="lens-chip">Jakub</span></div>
+            <h4 class="find-title">Blowing out the candles is a series of hard cuts</h4>
+            <div class="find-body">
+              <p><span class="label">What</span>When <code>lit</code> flips false, the 3D flame scale is set to 0 in one frame (<code>BirthdayCake3D.jsx:24-26</code>), the point light and Sparkles unmount (<code>:32,59</code>), the 2D fallback's flame ellipses disappear (<code>BirthdayCake.jsx:27</code>), the wish message mounts with a pop but no exit (<code>:75</code>), and the button set swaps instantly (<code>:79-88</code>). Relight is the same in reverse.</p>
+              <p><span class="label">Why it matters</span>This is the emotional centre of the site. Right now it reads as toggling a boolean, not blowing out candles. The wish message is the payoff — it shouldn't vanish when the candles come back.</p>
+              <div class="fix"><p><span class="label">Recommended motion</span>Choreograph three beats: (1) extinguish the flames over 180–220ms — <code>scaleY 1 → 0</code> from the wick, opacity to 0, a small upward drift, 4px blur, plus a one-shot smoke wisp; (2) fade the sparkles and point light over 200ms; (3) bring the wish in at 240ms with opacity + <code>scale .94 → 1</code> + a 6px rise, and give it a subtler 120ms exit before relight. Crossfade the lit/unlit button sets over 160ms. Do the same in the 2D fallback.</p></div>
+              <p class="find-loc"><code>src/sections/BirthdayCake.jsx:27,55,75,79-88</code> · <code>src/components/3d/BirthdayCake3D.jsx:20-26,32,59</code></p>
+            </div>
+          </div>
+          <div class="demo">
+            <input class="vh" type="radio" name="st4" id="st4-a" checked>
+            <input class="vh" type="radio" name="st4" id="st4-l">
+            <input class="vh" type="radio" name="st4" id="st4-d">
+            <div class="demo__bar">
+              <div class="demo__meta"><span class="demo__title">Blowout choreography</span><span class="demo__timing">200ms flame · 240ms wish</span></div>
+              <div class="demo__controls">
+                <div class="seg"><label for="st4-a">Auto</label><label for="st4-l">Light</label><label for="st4-d">Dark</label></div>
+                <span class="demo__loop">↻</span>
+              </div>
+            </div>
+            <div class="demo__stage">
+              <div class="demo-4__mt">
+                <div class="d4-cake" aria-hidden="true">
+                  <div class="d4-candles">
+                    <span class="d4-candle"><span class="d4-flame"></span><span class="d4-smoke"></span></span>
+                    <span class="d4-candle"><span class="d4-flame"></span><span class="d4-smoke"></span></span>
+                    <span class="d4-candle"><span class="d4-flame"></span><span class="d4-smoke"></span></span>
+                  </div>
+                  <div class="d4-tier"><span class="d4-icing"></span></div>
+                </div>
+                <div class="d4-wish">Make a wish, Gress! ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="finding-row" data-sev="imp" id="finding-5">
+          <div class="finding-row__prose">
+            <div class="find-tags"><span class="severity imp">Important</span><span class="lens-chip">Jhey</span><span class="lens-chip">Jakub</span></div>
+            <h4 class="find-title">The intro fades out while the world behind it pops in</h4>
+            <div class="find-body">
+              <p><span class="label">What</span>The opening has only <code>exit={{ opacity: 0 }}</code> (<code>BirthdayOpening.jsx:7</code>), while <code>Navigation</code>, <code>&lt;main&gt;</code> and <code>MusicPlayer</code> mount instantly when <code>entered</code> flips (<code>App.jsx:13-18</code>). The greeting title and the chrome appear at full strength under the fading overlay.</p>
+              <p><span class="label">Why it matters</span>The step from “threshold” to “world” is the one narrative beat the site has. A crossfade of two static layers reads as a page swap, not an arrival — and it undersells the opening that precedes it.</p>
+              <div class="fix"><p><span class="label">Recommended motion</span>Coordinate the handoff: fade the opening over 300ms while the greeting title and lede rise 8px and sharpen (blur 4 → 0) over 320ms; fade the nav and player in last (150ms, ~80ms delay). Keep it one orchestrated moment — don't add a fade-up to every section afterwards.</p></div>
+              <p class="find-loc"><code>src/App.jsx:12-18</code> · <code>src/sections/BirthdayOpening.jsx:7</code></p>
+            </div>
+          </div>
+          <div class="demo">
+            <input class="vh" type="radio" name="st5" id="st5-a" checked>
+            <input class="vh" type="radio" name="st5" id="st5-l">
+            <input class="vh" type="radio" name="st5" id="st5-d">
+            <div class="demo__bar">
+              <div class="demo__meta"><span class="demo__title">Intro exit → world enter</span><span class="demo__timing">320ms · ease-out</span></div>
+              <div class="demo__controls">
+                <div class="seg"><label for="st5-a">Auto</label><label for="st5-l">Light</label><label for="st5-d">Dark</label></div>
+                <span class="demo__loop">↻</span>
+              </div>
+            </div>
+            <div class="demo__stage">
+              <div class="demo-5__mt">
+                <div class="d5-stage" aria-hidden="true">
+                  <div class="d5-world">
+                    <span class="d5-kicker">For Gress</span>
+                    <span class="d5-title">Happy Sweet<br>Sixteen</span>
+                  </div>
+                  <div class="d5-overlay"><span class="d5-overlay-title">Enter Gress's World ♡</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="lens-block">
+      <span class="mono-label">Opportunities</span>
+      <ul class="lens-list opp">
+        <li><span class="mk">💡</span><span>Give the greeting card an actual card-open moment. Once the technical reveal is fixed, add a card/envelope unfold (<code>rotateX</code> or clip-path) and a single hearts/sparkles burst — a rare action that has earned the flourish. <code>src/sections/GreetingCard.jsx:13-14</code></span></li>
+        <li><span class="mk">💡</span><span>Plan one orchestrated reveal per future section. Sections 04–09 are still unbuilt; when they land, use one focal reveal per section (clip-path or a single hero element), not a uniform fade-up on every block. <code>src/data/sections.js:6-11</code></span></li>
+      </ul>
+    </div>
+
+    <div class="lens-take">
+      <span class="mono-label">Through Jhey's lens</span>
+      <p>Don't add more sparkle — spend it where the story already is. The candle blowout and the step through the opening are the two moments worth engineering; everywhere else, keeping your hands off the controls is the sophisticated move.</p>
+    </div>
+  </section>
+<section class="lens-sec">
+    <div class="sec-index">05</div>
+    <div class="lens-sec__head">
+      <h3>Emil Kowalski — Restraint &amp; Speed</h3>
+      <span class="lens-sec__weight">Selective lens</span>
+    </div>
+    <p class="lens-sec__verdict"><span class="verdict v-concern">Concern</span></p>
+
+    <div class="lens-block">
+      <span class="mono-label">What's working well</span>
+      <ul class="lens-list good">
+        <li><span class="mk">✓</span><span>Smooth scroll checks the reduce preference before animating. <code>src/components/layout/Navigation.jsx:10-11</code></span></li>
+        <li><span class="mk">✓</span><span><code>gummy-btn</code> has immediate 150ms press feedback and <code>:active { scale(.96) }</code> — the right tactile pattern, no bounce. <code>src/styles/index.css:4-5</code></span></li>
+        <li><span class="mk">✓</span><span>The primary buttons have a focus-visible outline, and motion isn't tied to focus or keyboard navigation. <code>src/styles/index.css:6</code> · <code>Navigation.jsx:23</code></span></li>
+        <li><span class="mk">✓</span><span>No hover-scale-on-everything. Repeated controls don't bounce just because they can.</span></li>
+      </ul>
+    </div>
+
+    <div class="lens-block">
+      <span class="mono-label">Issues to address</span>
+      <div class="findings">
+
+        <div class="finding-row" data-sev="imp" id="finding-6">
+          <div class="finding-row__prose">
+            <div class="find-tags"><span class="severity imp">Important</span><span class="lens-chip">Emil</span><span class="lens-chip">Jakub</span></div>
+            <h4 class="find-title">The nav menu snaps open and the Menu/X icons swap in one frame</h4>
+            <div class="find-body">
+              <p><span class="label">What</span><code>{open &amp;&amp; &lt;ul&gt;}</code> at <code>Navigation.jsx:19</code> mounts and unmounts with no enter or exit; the trigger swaps <code>&lt;X&gt;</code>/<code>&lt;Menu&gt;</code> instantly at <code>:17</code>; menu-item hover backgrounds have no transition at <code>:23</code>.</p>
+              <p><span class="label">Why it matters</span>This is the primary navigation. A menu that appears fully formed has no origin — the eye can't connect it to the trigger. Utility motion should be short, but it should exist; instant icon swaps are easy to miss.</p>
+              <div class="fix"><p><span class="label">Recommended motion</span>Wrap the panel in <code>AnimatePresence</code> and animate opacity + <code>scale .96 → 1</code> + <code>translateY -6 → 0</code> + blur 3 → 0 from <code>transform-origin: top right</code>, 160ms <code>cubic-bezier(0.22,1,0.36,1)</code>; exit in 120ms with opacity and <code>scale .98</code>. Crossfade the icons with opacity/scale <code>.8 → 1</code> + blur over 120ms. Add a 150ms background transition on items.</p></div>
+              <p class="find-loc"><code>src/components/layout/Navigation.jsx:17,19,23</code></p>
+            </div>
+          </div>
+          <div class="demo">
+            <input class="vh" type="radio" name="st6" id="st6-a" checked>
+            <input class="vh" type="radio" name="st6" id="st6-l">
+            <input class="vh" type="radio" name="st6" id="st6-d">
+            <div class="demo__bar">
+              <div class="demo__meta"><span class="demo__title">Origin-aware menu reveal</span><span class="demo__timing">160ms · ease-out-quint</span></div>
+              <div class="demo__controls">
+                <div class="seg"><label for="st6-a">Auto</label><label for="st6-l">Light</label><label for="st6-d">Dark</label></div>
+                <span class="demo__loop">↻</span>
+              </div>
+            </div>
+            <div class="demo__stage">
+              <div class="demo-6__mt">
+                <div class="d6-wrap">
+                  <div class="d6-trigger" aria-hidden="true"><span></span><span></span></div>
+                  <div class="d6-menu">
+                    <div class="d6-item">Greeting Card</div>
+                    <div class="d6-item">Birthday Cake</div>
+                    <div class="d6-item d6-item--soon">Gallery <span>soon</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="finding-row" data-sev="imp" id="finding-7">
+          <div class="finding-row__prose">
+            <div class="find-tags"><span class="severity imp">Important</span><span class="lens-chip">Emil</span><span class="lens-chip">Jakub</span></div>
+            <h4 class="find-title">The music player collapses to a bubble with a hard swap</h4>
+            <div class="find-body">
+              <p><span class="label">What</span><code>if (hidden) return &lt;button&gt;</code> at <code>MusicPlayer.jsx:45-47</code> replaces the whole player in one render, with no transition between the pill and the handle. The Play/Pause icons also swap instantly at <code>:50</code>.</p>
+              <p><span class="label">Why it matters</span>The player is a persistent control. Collapsing it should feel like the same object folding away, not two different components swapping. It's also a control people tap often, so the motion must stay quick.</p>
+              <div class="fix"><p><span class="label">Recommended motion</span>Keep both states mounted in an <code>AnimatePresence</code>/layout wrapper and crossfade: the pill fades and scales out over 140ms while the handle fades in from <code>transform-origin: bottom left</code> (use <code>layout</code> or a shared <code>layoutId</code> for continuity). Crossfade Play/Pause over 120ms with <code>scale .85 → 1</code> + blur.</p></div>
+              <p class="find-loc"><code>src/components/layout/MusicPlayer.jsx:45-52</code></p>
+            </div>
+          </div>
+          <div class="demo">
+            <input class="vh" type="radio" name="st7" id="st7-a" checked>
+            <input class="vh" type="radio" name="st7" id="st7-l">
+            <input class="vh" type="radio" name="st7" id="st7-d">
+            <div class="demo__bar">
+              <div class="demo__meta"><span class="demo__title">Player collapse crossfade</span><span class="demo__timing">140ms · ease-out</span></div>
+              <div class="demo__controls">
+                <div class="seg"><label for="st7-a">Auto</label><label for="st7-l">Light</label><label for="st7-d">Dark</label></div>
+                <span class="demo__loop">↻</span>
+              </div>
+            </div>
+            <div class="demo__stage">
+              <div class="demo-7__mt">
+                <div class="d7-wrap">
+                  <div class="d7-pill" aria-hidden="true">
+                    <span class="d7-play"></span>
+                    <span class="d7-eq"><i></i><i></i><i></i></span>
+                    <span class="d7-label">Now playing</span>
+                  </div>
+                  <div class="d7-bubble" aria-hidden="true">♪</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="finding-row" data-sev="crit" id="finding-8">
+          <div class="finding-row__prose">
+            <div class="find-tags"><span class="severity crit">Critical</span><span class="lens-chip">Emil</span><span class="lens-chip">Jakub</span></div>
+            <h4 class="find-title">The mic level meter animates <code>width</code> on every animation frame</h4>
+            <div class="find-body">
+              <p><span class="label">What</span><code>BirthdayCake.jsx:93</code> sets <code>style={{ width: `${Math.round(mic.level * 100)}%` }}</code> inside a rAF loop in <code>useMicrophoneBlow</code> (<code>:48-60</code>), so the browser recalculates layout up to 60 times a second while listening.</p>
+              <p><span class="label">Why it matters</span>Width is a layout property — the exact case the performance checklist calls out. It runs on the device class most likely to struggle (low-end Android), while the audio loop and the 3D canvas are also active. The meter is functional feedback, so it should be cheap.</p>
+              <div class="fix"><p><span class="label">Recommended motion</span>Render a full-width fill and set <code>transform: scaleX(level)</code> with <code>transform-origin: left</code>. Update <code>el.style.transform</code> directly from the rAF loop (no CSS variable, no React state per frame); keep React state only for status and a throttled level readout. Fade the meter in and out with the listening state (120ms) instead of mounting it hard. The demo shows the transform.</p></div>
+              <p class="find-loc"><code>src/sections/BirthdayCake.jsx:93</code> · <code>src/hooks/useMicrophoneBlow.js:48-60</code></p>
+            </div>
+          </div>
+          <div class="demo">
+            <input class="vh" type="radio" name="st8" id="st8-a" checked>
+            <input class="vh" type="radio" name="st8" id="st8-l">
+            <input class="vh" type="radio" name="st8" id="st8-d">
+            <div class="demo__bar">
+              <div class="demo__meta"><span class="demo__title">Level meter via transform: scaleX</span><span class="demo__timing">per frame · transform, no layout</span></div>
+              <div class="demo__controls">
+                <div class="seg"><label for="st8-a">Auto</label><label for="st8-l">Light</label><label for="st8-d">Dark</label></div>
+                <span class="demo__loop">↻</span>
+              </div>
+            </div>
+            <div class="demo__stage">
+              <div class="demo-8__mt">
+                <div class="d8-meter" aria-hidden="true">
+                  <div class="d8-label">Input level</div>
+                  <div class="d8-track"><div class="d8-fill"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="lens-block">
+      <span class="mono-label">Opportunities</span>
+      <ul class="lens-list opp">
+        <li><span class="mk">💡</span><span>The equalizer uses generic <code>animate-bounce</code> on three bars with 120ms delays — the pulsing-indicator tell, and it loops forever. Replace it with a <code>scaleY</code> waveform (staggered negative delays, <code>transform-origin: bottom</code>), or leave the bars static and let the status text carry the state. <code>src/components/layout/MusicPlayer.jsx:51-53</code></span></li>
+      </ul>
+    </div>
+
+    <div class="lens-take">
+      <span class="mono-label">Through Emil's lens</span>
+      <p>The utility layer is where restraint was applied correctly and completion was skipped. Make the nav and player move in 140–180ms, make the level meter free, and leave the rest alone.</p>
+    </div>
+  </section>
+<section>
+    <div class="sec-index">06</div>
+    <h2 class="section-title">In the order I'd fix them</h2>
+    <p class="section-sub">
+      Ordered by what users feel: <em>critical</em> (degrades the experience or excludes users) → <em>important</em>
+      (real friction or a missed payoff) → <em>opportunity</em> (could enhance).
+    </p>
+
+    <div class="rec crit" id="rec-crit">
+      <div class="tier-label"><span class="mono-label">Critical · must fix</span><span class="rule"></span><span class="count">3</span></div>
+      <table class="rec-table">
+        <thead><tr><th>Issue</th><th>File</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Reduced motion stops at CSS; Motion and R3F keep moving</td><td><code>index.css:7</code></td><td><code>MotionConfig reducedMotion="user"</code>; disable autoRotate/bob/flame under reduce</td></tr>
+          <tr><td>Greeting reveal animates <code>height</code></td><td><code>GreetingCard.jsx:14</code></td><td><code>clip-path</code>/opacity + 6px rise, 220ms ease-out</td></tr>
+          <tr><td>Mic level meter animates <code>width</code> every frame</td><td><code>BirthdayCake.jsx:93</code></td><td>Full-width fill + <code>transform: scaleX(level)</code>, origin left</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rec imp" id="rec-imp">
+      <div class="tier-label"><span class="mono-label">Important · should fix</span><span class="rule"></span><span class="count">5</span></div>
+      <table class="rec-table">
+        <thead><tr><th>Issue</th><th>File</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>“Baking the cake…” → canvas snaps</td><td><code>BirthdayCake.jsx:67-69</code></td><td>Crossfade skeleton out / canvas in, 220ms</td></tr>
+          <tr><td>Candle blowout/relight is a series of hard cuts</td><td><code>BirthdayCake.jsx:75,79-88</code></td><td>200ms flame extinguish, 240ms wish reveal, crossfade controls</td></tr>
+          <tr><td>Intro fades while the world pops in</td><td><code>App.jsx:13-18</code></td><td>300ms overlay exit + 320ms title rise; chrome last</td></tr>
+          <tr><td>Nav menu + Menu/X icons snap</td><td><code>Navigation.jsx:17,19</code></td><td><code>AnimatePresence</code>, origin top-right, 160ms</td></tr>
+          <tr><td>Music player collapse + Play/Pause snap</td><td><code>MusicPlayer.jsx:45-52</code></td><td>Crossfade pill/handle, icons 120ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rec opp" id="rec-opp">
+      <div class="tier-label"><span class="mono-label">Opportunities · could enhance</span><span class="rule"></span><span class="count">4</span></div>
+      <table class="rec-table">
+        <thead><tr><th>Enhancement</th><th>Where</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td>Greeting card open moment</td><td><code>GreetingCard.jsx:13-14</code></td><td>Card unfold + one-shot hearts/sparkles — a rare, earned flourish</td></tr>
+          <tr><td>Equalizer uses generic <code>animate-bounce</code></td><td><code>MusicPlayer.jsx:51-53</code></td><td><code>scaleY</code> waveform or static bars; remove the pulse tell</td></tr>
+          <tr><td>Future sections 04–09 have no reveal plan</td><td><code>sections.js:6-11</code></td><td>One orchestrated reveal per section, not uniform fade-ups</td></tr>
+          <tr><td>Press/hover curve is default</td><td><code>index.css:4-5</code></td><td>Custom curve + 150ms hover elevation</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="margin-bottom: var(--s6);">
+    <div class="sec-index">07</div>
+    <h2 class="section-title">Which lens carried this audit</h2>
+    <div class="ref-summary">
+      <span class="mono-label">Referenced most</span>
+      <p class="big">Jakub Krehel — Production Polish</p>
+      <p class="why">Most of Gressia's gaps are craft gaps, not taste gaps: a reveal that animates height, a loading state that snaps, and exits that were never written. That's Jakub's territory. Emil sets the 140–180ms utility budget and catches the per-frame width; Jhey marks the two moments worth over-investing in.</p>
+      <ul class="ref-lean">
+        <li><span class="nm">Lean Emil</span><span>Push nav and player under 200ms, make the level meter transform-based, and question the equalizer loop. Utility motion should be felt, not watched.</span></li>
+        <li><span class="nm">Lean Jakub</span><span>Audit every conditional render for a missing exit and every <code>height</code>/<code>width</code> animation for a compositor alternative. Finish what's been started.</span></li>
+        <li><span class="nm">Lean Jhey</span><span>Pick the candle blowout and the intro handoff; give each one orchestrated beat, then leave the rest quiet. Delight is a budget, not a texture.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="doc">
+    <span>Gressia Birthday Wonderland motion audit · design-motion-principles</span>
+    <span>12 findings · 3 critical · 5 important · 4 opportunities</span>
+  </footer>
+
+</div>
+</body>
+</html>

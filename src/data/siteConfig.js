@@ -1,4 +1,4 @@
-// Central place to personalize the site. Edit here, not in components.
+// Semua teks dan pengaturan personal ada di sini. Edit file ini, bukan komponennya.
 export const siteConfig = {
   recipient: {
     fullName: 'Indriana Mika Gressia Siagian',
@@ -7,112 +7,201 @@ export const siteConfig = {
     celebration: '2026-12-14',
     age: 16
   },
-  tagline: 'A Little World Made Just for You.',
-  signature: 'Made with love by your brother.',
+  tagline: 'Dunia kecil yang dibuat khusus buat kamu.',
+  signature: 'Dibuat dengan sayang sama Abang.',
 
   opening: {
-    kicker: 'A Little World Made Just for You',
+    kicker: 'Dunia Kecil Buat Kamu',
     title: 'Happy Birthday, Gressia!',
-    subtitle: 'Someone special deserves a magical day.',
+    subtitle: 'Hari ini spesial banget, karena kamu juga spesial banget.',
     dateLabel: '14 · 12 · 2026',
-    enterLabel: "Enter Gress's World ♡",
-    skipLabel: 'Skip the intro'
+    enterLabel: 'Masuk ke Dunia Gress ♡'
   },
 
   greeting: {
-    kicker: 'Section 02 · A Little Note',
+    kicker: 'Bagian 02 · Sepucuk Pesan',
     title: 'Happy Sweet Sixteen, Gress!',
-    intro:
-      'A little envelope, a big wish. Tap the seal when you are ready to read what is inside.',
+    intro: 'Ada amplop kecil buat kamu. Kalau udah siap, tekan segelnya ya.',
     message:
-      'Today is all about you. May your sixteenth year be filled with happiness, beautiful memories, courage, and endless blessings.',
-    buttonLabel: 'Ayo DiTekan ♡',
-    hidden: 'Psst... you are the best little sister in the whole world.',
-    toLabel: 'To: Gress ♡',
-    openHint: 'A letter is waiting inside',
-    closeLabel: 'Tutup kartu'
+      'Hari ini semuanya tentang kamu. Semoga tahun keenam belas ini penuh bahagia, kenangan manis, keberanian, dan berkat yang nggak ada habisnya.',
+    buttonLabel: 'Ayo, buka dong ♡',
+    hidden: 'Psst... kamu adik paling manis di seluruh dunia.',
+    toLabel: 'Buat: Gress ♡',
+    openHint: 'Ada surat kecil yang nungguin di dalam.',
+    closeLabel: 'Tutup kartu',
+    noteLabel: 'Pesan buat kamu',
+    signature: '— dari Abang'
   },
 
   cake: {
-    kicker: 'Section 03 · The Cake',
+    kicker: 'Bagian 03 · Kue Ulang Tahun',
     title: 'Make a wish, Gress',
     intro:
-      'Sixteen candles, one big wish. Blow into your microphone or tap the button — either way, make it a good one.',
+      'Ada enam belas lilin dan satu harapan besar. Tiup pakai mikrofon atau tekan tombolnya, sama-sama boleh kok.',
     wish: 'Make a wish, Gress! ✨',
-    privacy: 'The microphone is only used on this device to hear loudness. Nothing is recorded or sent.'
+    privacy:
+      'Mikrofon cuma dipakai di HP kamu buat dengerin suara tiupan. Nggak ada yang direkam atau dikirim.',
+    tapLabel: 'Tiup pakai tombol',
+    micStart: 'Tiup pakai mikrofon',
+    micStop: 'Berhenti dengerin',
+    relightLabel: 'Nyalain lilin lagi',
+    candlesLabel: '16 lilin',
+    status: {
+      idle: 'Mikrofon lagi mati. Tombol tiup selalu bisa dipakai.',
+      requesting: 'Nunggu izin mikrofon dari kamu…',
+      listening: 'Lagi dengerin. Tiup ke arah HP ya.',
+      denied: 'Izin mikrofonnya ditolak. Pakai tombol tiup aja ya.',
+      unsupported: 'Browser ini belum bisa pakai mikrofon. Pakai tombol tiup aja.',
+      error: 'Mikrofonnya nggak bisa dipakai. Pakai tombol tiup aja.'
+    }
   },
 
   gallery: {
-    kicker: 'Section 04 · Little Memories',
-    title: 'A garden of little memories',
+    kicker: 'Bagian 04 · Kenangan Kecil',
+    title: 'Taman kenangan kita',
     intro:
-      'Every photo is a small window into a life full of love. Tap one to look closer, then use the arrows to wander through them.',
-    slotLabel: 'Foto menyusul',
-    emptyTitle: 'Your memories will bloom here',
+      'Setiap foto nyimpen cerita kecil tentang kamu. Geser atau tekan fotonya buat lihat lebih dekat ya.',
+    slotLabel: 'Fotonya nyusul',
+    emptyTitle: 'Kenangan kamu bakal mekar di sini',
     emptyBody:
-      'The sixteen frames are ready and waiting. Add your favourite moments and this garden will fill with colour.'
+      'Enam belas bingkainya udah siap. Tinggal tambahin momen favorit kamu, nanti tamannya langsung penuh warna.',
+    carouselLabel: 'Sorotan kenangan',
+    autoLabel: 'Geser otomatis',
+    pauseLabel: 'Jeda geser otomatis',
+    playLabel: 'Lanjutin geser otomatis',
+    prevLabel: 'Kenangan sebelumnya',
+    nextLabel: 'Kenangan berikutnya',
+    openLabel: 'Buka kenangan',
+    viewerLabel: 'Lihat kenangan',
+    closeLabel: 'Tutup',
+    counterSuffix: 'dari 16',
+    chipFrames: '16 bingkai kecil',
+    chipOpen: 'Tekan buat buka'
   },
 
   game: {
     durationSeconds: 30,
     storageKey: 'gressia-balloon-top-score',
     targetScore: 12,
-    kicker: 'Section 05 · Gummy Balloons',
-    title: 'Pop the gummy balloons',
+    kicker: 'Bagian 05 · Balon Gummy',
+    title: 'Pecahin balon gummy nya',
     intro:
-      'Thirty seconds, one thumb, and a sky full of gummy balloons. Pop as many as you can before they float away.',
-    win: 'You popped the sky! Gress, you are officially a balloon legend. 🎈',
-    lose: 'The balloons escaped to the moon. One more try? You almost had them. ♡'
+      'Tiga puluh detik, satu jempol, dan langit penuh balon. Pecahin sebanyak mungkin sebelum mereka kabur ke atas.',
+    win: 'Kamu berhasil! Gress, kamu resmi jadi legenda balon. 🎈',
+    lose: 'Balonnya kabur ke bulan. Coba sekali lagi yuk, tadi hampir banget loh. ♡',
+    startLabel: 'Mulai pecahin',
+    againLabel: 'Main lagi',
+    nextLabel: 'Lanjut ke Berkat Natal',
+    closeLabel: 'Tutup game',
+    scoreLabel: 'Skor',
+    bestLabel: 'Rekor',
+    timeLabel: 'detik',
+    readyTitle: 'Siap, Gress?',
+    readyBody:
+      'Pecahin {target} balon dalam {duration} detik. Tekan balonnya sebelum mereka ngambang ke atas.',
+    hint: 'Cuma butuh satu jempol. Nggak perlu hover, nggak perlu ribet.',
+    winChip: 'Kamu keren!',
+    loseChip: 'Hampir banget!',
+    resultLabel: 'balon',
+    bestNote: 'Rekor kamu',
+    fullscreenLabel: 'Game balon layar penuh'
   },
 
   christmas: {
-    kicker: 'Section 06 · Christmas Blessings',
-    title: 'A quiet night, a full heart',
+    kicker: 'Bagian 06 · Berkat Natal',
+    title: 'Malam yang tenang, hati yang penuh',
     intro:
-      'Under the same stars, four blessings to carry with you into the new year. Merry Christmas, Gress.',
-    closing: 'May His light stay with you all year long.'
+      'Di bawah langit yang sama, ada empat ayat buat nemenin kamu masuk tahun baru. Merry Christmas, Gress.',
+    closing: 'Semoga terang-Nya selalu nemenin kamu sepanjang tahun.',
+    sceneLabel: 'Suasana Natal bersalju dengan salib di kejauhan',
+    treeLabel: 'Pohon Natal dengan lampu hangat',
+    badge: 'Malam Natal'
   },
 
   letter: {
-    kicker: 'Section 07 · Secret Letter',
-    title: 'A letter, sealed with love',
-    intro: 'Some words are too big for a greeting card. This one is just for you.',
-    sealedLabel: 'For Gress’s eyes only',
+    kicker: 'Bagian 07 · Surat Rahasia',
+    title: 'Surat kecil yang disegel sayang',
+    intro: 'Ada kata-kata yang terlalu besar buat kartu biasa. Yang ini khusus buat kamu.',
+    sealedLabel: 'Cuma buat mata Gress',
     openLabel: 'Buka surat',
-    closeLabel: 'Lipat kembali',
+    closeLabel: 'Lipat lagi',
     stamp: 'GRESS · 16',
-    text: `Dear Gress,\n\nHappy 16th Birthday!\n\nI hope you always remember how special you are.\n\nKeep smiling, keep dreaming, and never stop becoming the best version of yourself.\n\nNo matter how old you get, you will always be my little sister.\n\nThank you for being part of my life.\n\nWith love,\nYour Brother ♡`
+    envelopeAria: 'Amplop tersegel buat Gress',
+    openAria: 'Buka segel dan baca suratnya',
+    sealedWith: 'Disegel dengan sayang',
+    note: 'Surat ini cuma ada di HP kamu. Nggak dikirim ke mana-mana.',
+    text: `Dear Gress,\n\nHappy 16th Birthday!\n\nSemoga kamu selalu inget betapa berharganya kamu.\n\nTerus tersenyum, terus bermimpi, dan jangan pernah berhenti jadi versi terbaik dari diri kamu sendiri.\n\nSetua apa pun kamu nanti, kamu akan selalu jadi adik kecil Abang.\n\nMakasih ya udah jadi bagian dari hidup Abang.\n\nDengan sayang,\nAbang ♡`
   },
 
   poster: {
-    kicker: 'Section 08 · Birthday Artwork',
-    title: 'A little artwork for your wall',
+    kicker: 'Bagian 08 · Karya Spesial',
+    title: 'Karya kecil buat dipajang',
     intro:
-      'A 4:5 birthday piece made for this day. Tap the frame to see it in full.',
+      'Ini desain spesial yang kamu bikin. Tekan bingkainya buat lihat versi penuh.',
     src: '/assets/images/poster/gressia-birthday-poster.webp',
-    alt: 'Special birthday artwork for Gressia, 1080 by 1350 pixels',
-    caption: 'Birthday artwork · 1080 × 1350',
-    placeholderTitle: 'Birthday artwork',
-    placeholderBody: 'The frame is ready for the creator’s design.',
-    openLabel: 'Lihat karya'
+    alt: 'Karya ulang tahun spesial buat Gressia, 1080 x 1350 piksel',
+    caption: 'Karya ulang tahun · 1080 × 1350',
+    placeholderTitle: 'Karya ulang tahun',
+    placeholderBody: 'Bingkainya udah siap buat karya kamu.',
+    openLabel: 'Lihat karya',
+    viewerLabel: 'Lihat karya ulang tahun',
+    closeLabel: 'Tutup karya',
+    note: 'Tap bingkainya buat lihat lebih besar. Pas banget buat layar HP atau dicetak.'
   },
 
   final: {
-    kicker: 'Section 09 · Final Celebration',
+    kicker: 'Bagian 09 · Pesta Penutup',
     title: 'Happy 16th Birthday, Gress!',
     message:
-      'May this year be softer, brighter, and braver than the last. Keep dreaming in colour, keep laughing out loud, and never forget how deeply you are loved.',
-    replayLabel: 'Kembali ke awal',
-    shareLabel: 'Bagikan',
-    sharedLabel: 'Link copied!',
-    shareText: 'A little birthday world made just for Gress ♡'
+      'Semoga tahun ini lebih lembut, lebih terang, dan lebih berani dari tahun kemarin. Terus mimpi warna-warni, terus ketawa lepas, dan jangan pernah lupa kalau kamu dicintai banget.',
+    replayLabel: 'Balik ke awal',
+    shareLabel: 'Bikin kartu ucapan',
+    shareTitle: 'Kartu Ulang Tahun Gress',
+    shareText: 'Kartu ulang tahun buat Gress ♡',
+    sharedLabel: 'Kartu ucapan siap dibagikan!',
+    copiedLabel: 'Link-nya udah disalin ♡',
+    cardTitle: 'Happy 16th Birthday',
+    cardSubtitle: 'GRESSIA',
+    cardMessage:
+      'Semoga tahun ini penuh tawa, cinta, dan mimpi yang jadi nyata. Kamu berharga, selalu.',
+    cardFrom: 'Dari Abang, dengan sayang ♡',
+    cardDate: '14 · 12 · 2026',
+    generatingLabel: 'Lagi bikin kartunya…',
+    randomLabel: 'Foto sorotan dipilih acak buat kamu',
+    saveLabel: 'Simpan gambar',
+    saveHint: 'Di HP, gambar masuk ke folder Download. Buka dari Galeri atau Files ya.',
+    nativeShareLabel: 'Bagikan gambar',
+    waLabel: 'WhatsApp',
+    fbLabel: 'Facebook',
+    igLabel: 'Instagram',
+    copyLabel: 'Salin link',
+    modalTitle: 'Kartu ucapan kamu udah jadi',
+    modalDesc: 'Pilih cara berbagi yang paling gampang buat kamu.',
+    shareHint:
+      'Di HP, tombol bagikan bakal buka menu aplikasi. Pilih WhatsApp, Instagram, atau Facebook di situ ya.',
+    unsupportedShare:
+      'HP ini belum bisa bagikan gambar langsung. Gambarnya udah disimpan, tinggal upload ke aplikasi favorit kamu.',
+    savedLabel: 'Gambar udah disimpan ♡',
+    downloadName: 'kartu-ulang-tahun-gress.png'
   },
 
   music: {
     src: '/assets/music/birthday-song.mp3',
-    title: 'Birthday Song',
-    // Starts after the visitor taps Enter. Set false to require a manual play tap.
-    autoplay: true
+    title: 'Lagu Ulang Tahun',
+    autoplay: true,
+    label: 'Pemutar musik',
+    playLabel: 'Putar musik',
+    pauseLabel: 'Jeda musik',
+    muteLabel: 'Matikan suara',
+    unmuteLabel: 'Nyalain suara',
+    hideLabel: 'Sembunyikan pemutar',
+    showLabel: 'Tampilkan pemutar musik',
+    volumeLabel: 'Volume musik',
+    statusOff: 'Musik lagi mati',
+    statusPlaying: 'Lagi diputar',
+    statusPaused: 'Musik dijeda',
+    statusMissing: 'File lagunya belum ada',
+    statusTap: 'Tekan putar buat mulai lagunya'
   },
 
   mic: { threshold: 0.12, cooldownMs: 800 },

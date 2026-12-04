@@ -1,7 +1,7 @@
 import { siteConfig } from './siteConfig'
 
-// Every section is available now. Keep the id in sync with the matching element id.
-// Feature flags in siteConfig can hide optional sections from the navigation.
+// Semua bagian sekarang tersedia. id harus sama dengan id elemen section-nya.
+// Feature flag di siteConfig bisa menyembunyikan bagian opsional dari navigasi.
 const featureFor = {
   gallery: 'gallery',
   game: 'game',
@@ -11,15 +11,15 @@ const featureFor = {
 }
 
 const allSections = [
-  { id: 'opening', label: 'Opening', short: 'Start' },
-  { id: 'greeting', label: 'Greeting Card', short: 'Greeting' },
-  { id: 'cake', label: 'Birthday Cake', short: 'Cake' },
-  { id: 'gallery', label: 'Gallery', short: 'Gallery' },
-  { id: 'game', label: 'Balloon Game', short: 'Game' },
-  { id: 'christmas', label: 'Christmas Blessings', short: 'Christmas' },
-  { id: 'letter', label: 'Secret Letter', short: 'Letter' },
-  { id: 'poster', label: 'Birthday Poster', short: 'Poster' },
-  { id: 'final', label: 'Final Celebration', short: 'Finale' }
+  { id: 'opening', label: 'Awal', short: 'Awal' },
+  { id: 'greeting', label: 'Kartu Ucapan', short: 'Kartu' },
+  { id: 'cake', label: 'Kue Ulang Tahun', short: 'Kue' },
+  { id: 'gallery', label: 'Kenangan', short: 'Kenangan' },
+  { id: 'game', label: 'Balon Gummy', short: 'Balon' },
+  { id: 'christmas', label: 'Berkat Natal', short: 'Natal' },
+  { id: 'letter', label: 'Surat Rahasia', short: 'Surat' },
+  { id: 'poster', label: 'Karya Spesial', short: 'Karya' },
+  { id: 'final', label: 'Pesta Penutup', short: 'Penutup' }
 ]
 
 export const sections = allSections.filter((section) => {

@@ -110,7 +110,7 @@ export default function FinalCelebration({ onReplay }) {
               {recipient.fullName}
             </p>
             <p className="font-label text-[0.65rem] uppercase tracking-[0.2em] text-forest/45">
-              14 · 12 · 2026 · {recipient.age} years of you
+              04 · 12 · 2026 · {recipient.age} years of you
             </p>
           </div>
         </Reveal>

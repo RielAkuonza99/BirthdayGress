@@ -1,10 +1,23 @@
 # PROJECT_GUIDE
 
-**Status: checkpoint 3 — implementation complete, automated browser smoke tests passed, real-device QA pending.**
+**Status: correction branch — source fixes applied; this branch still requires a fresh build and browser QA before merge. Earlier checkpoint 3 smoke-test notes describe the previous baseline, not these new changes.**
 
 This guide is for whoever maintains the project next. For the public-facing overview, setup, and asset checklist, see `README.md`.
 
 ---
+
+## Current correction branch
+
+Branch: `fix/birthday-gress-dec-04`.
+
+- Birthday date: 4 December 2010; celebration date: 4 December 2026.
+- Balloon game now defines the missing upward-flight keyframes, uses a full-screen play state, adds a synthesized pop sound, and offers a next-section action after the round.
+- Background music pauses on `visibilitychange`, `pagehide`, and `beforeunload`.
+- Cake candles are positioned on the top surface and rendered as sixteen candles.
+- Christmas scene uses an illustrated Jesus figure with a luminous face; snow remains part of the scene.
+- The final share action generates a 1080 × 1350 PNG card using a randomly selected available gallery photo; if no photo file exists, it generates a designed fallback.
+- Secret letter opening has a short synthesized sound effect.
+- This branch has **not yet been build-tested or browser-tested**. Run `npm run build` and test Android Chrome before merging.
 
 ## 1. Stack
 

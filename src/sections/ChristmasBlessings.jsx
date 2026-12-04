@@ -104,7 +104,7 @@ function ChristmasScene() {
         viewBox="0 0 220 300"
         className="absolute bottom-[8%] left-1/2 h-[64%] -translate-x-1/2"
         role="img"
-        aria-label="A Christmas tree glowing with warm lights"
+        aria-label="Pohon Natal dengan lampu hangat"
       >
         <rect x="100" y="238" width="20" height="42" rx="5" fill="#2a1f16" />
         <polygon points="110,34 178,132 42,132" fill="#123326" stroke="#1e4a36" strokeWidth="2" />
@@ -178,7 +178,7 @@ function ChristmasScene() {
       <div className="absolute inset-x-0 bottom-4 flex justify-center">
         <span className="chip chip-dark">
           <Snowflake size={13} />
-          Christmas night
+          Malam Natal
         </span>
       </div>
     </div>

@@ -6,6 +6,26 @@ import { celebrate, popBurst } from '../utils/confetti'
 import SectionHeading from '../components/ui/SectionHeading'
 import Reveal from '../components/ui/Reveal'
 
+function playPopSfx() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext
+  if (!AudioContextClass) return
+  try {
+    const context = new AudioContextClass()
+    const oscillator = context.createOscillator()
+    const gain = context.createGain()
+    oscillator.type = 'sine'
+    oscillator.frequency.setValueAtTime(520, context.currentTime)
+    oscillator.frequency.exponentialRampToValueAtTime(115, context.currentTime + 0.11)
+    gain.gain.setValueAtTime(0.18, context.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.12)
+    oscillator.connect(gain)
+    gain.connect(context.destination)
+    oscillator.start()
+    oscillator.stop(context.currentTime + 0.13)
+    oscillator.onended = () => context.close()
+  } catch { /* audio may be unavailable */ }
+}
+
 const COLORS = ['#F5BFC1', '#A8C69F', '#C9DDBB', '#FFF4DC', '#E79A9D', '#B6D0AD']
 const MAX_BALLOONS = 9
 
@@ -181,6 +201,7 @@ export default function BalloonGame() {
   const pop = (balloon, event) => {
     if (phase !== 'playing' || balloon.popped) return
     const rect = event.currentTarget.getBoundingClientRect()
+    playPopSfx()
     popBurst({
       x: (rect.left + rect.width / 2) / window.innerWidth,
       y: (rect.top + rect.height / 2) / window.innerHeight
@@ -204,7 +225,7 @@ export default function BalloonGame() {
     <section
       id="game"
       aria-labelledby="game-title"
-      className="section overflow-hidden bg-[#e6f0db]"
+      className={phase === 'playing' ? 'fixed inset-0 z-[80] h-[100dvh] overflow-hidden bg-[#e6f0db] px-0 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]' : 'section overflow-hidden bg-[#e6f0db]'}
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="dot-grid absolute inset-0 opacity-25" />
@@ -212,18 +233,20 @@ export default function BalloonGame() {
         <div className="absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-matcha/40 blur-3xl" />
       </div>
 
-      <div className="shell relative">
-        <SectionHeading
-          id="game-title"
-          kicker={game.kicker}
-          title={game.title}
-          intro={game.intro}
-        />
+      <div className={phase === "playing" ? "relative mx-auto flex h-full w-full max-w-5xl flex-col justify-center px-3" : "shell relative"}>
+        {phase !== "playing" && (
+          <SectionHeading
+            id="game-title"
+            kicker={game.kicker}
+            title={game.title}
+            intro={game.intro}
+          />
+        )}
 
         <Reveal delay={0.08}>
-          <div className="mx-auto mt-9 max-w-3xl">
-            <div className="card overflow-hidden p-3 sm:p-4">
-              <div className="relative h-[58vh] min-h-[390px] max-h-[560px] overflow-hidden rounded-[1.6rem] bg-gradient-to-b from-[#dcefdc] via-[#eef6e8] to-[#fff4dc]">
+          <div className={phase === "playing" ? "mx-auto w-full max-w-none" : "mx-auto mt-9 max-w-3xl"}>
+            <div className={phase === "playing" ? "overflow-hidden rounded-[1.6rem] bg-cream/80 p-2 shadow-lift" : "card overflow-hidden p-3 sm:p-4"}>
+              <div className={"relative " + (phase === "playing" ? "h-[calc(100dvh-1.5rem)] min-h-0 max-h-none" : "h-[58vh] min-h-[390px] max-h-[560px]") + " overflow-hidden rounded-[1.6rem] bg-gradient-to-b from-[#dcefdc] via-[#eef6e8] to-[#fff4dc]"}>
                 {/* sky decoration */}
                 <div className="pointer-events-none absolute inset-0" aria-hidden="true">
                   <div className="absolute left-6 top-10 h-10 w-24 rounded-full bg-white/55 blur-md" />
@@ -237,11 +260,11 @@ export default function BalloonGame() {
                   <div className="flex flex-wrap gap-2">
                     <span className="chip bg-cream/90">
                       <Sparkles size={13} />
-                      Score {score}
+                      Skor {score}
                     </span>
                     <span className="chip bg-cream/90">
                       <Trophy size={13} />
-                      Best {best}
+                      Rekor {best}
                     </span>
                   </div>
                   <span className="chip bg-cream/90">
@@ -264,7 +287,7 @@ export default function BalloonGame() {
                       key={balloon.id}
                       type="button"
                       onClick={(event) => pop(balloon, event)}
-                      aria-label={`Pop balloon, score ${score}`}
+                      aria-label={`Pecahkan balon, skor ${score}`}
                       className="absolute z-10 -translate-x-1/2 touch-manipulation"
                       style={{
                         left: `${balloon.left}%`,
@@ -288,16 +311,16 @@ export default function BalloonGame() {
                     <div className="max-w-sm text-center">
                       <span className="chip mx-auto">
                         <Sparkles size={13} />
-                        One thumb is enough
+                        Cukup satu jempol
                       </span>
-                      <h3 className="title-md mt-4">Ready, Gress?</h3>
+                      <h3 className="title-md mt-4">Siap, Gress?</h3>
                       <p className="mt-2 text-sm leading-relaxed text-forest/70">
                         Pop {TARGET} balloons in {DURATION} seconds. Tap them before they float
                         away.
                       </p>
                       <button type="button" className="btn btn-primary mt-5" onClick={start}>
                         <Play size={18} />
-                        Start popping
+                        Mulai pecahin
                       </button>
                     </div>
                   </div>
@@ -314,21 +337,26 @@ export default function BalloonGame() {
                     >
                       <span className="chip mx-auto">
                         {result === 'win' ? <Trophy size={13} /> : <Sparkles size={13} />}
-                        {result === 'win' ? 'You did it!' : 'So close!'}
+                        {result === 'win' ? 'Berhasil!' : 'Hampir!'}
                       </span>
                       <h3 className="title-md mt-3">
-                        {score} / {TARGET} balloons
+                        {score} / {TARGET} balon
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-forest/70">
                         {result === 'win' ? game.win : game.lose}
                       </p>
                       <p className="mt-3 font-label text-xs uppercase tracking-[0.16em] text-forest/50">
-                        Best score · {best}
+                        Rekor terbaik · {best}
                       </p>
-                      <button type="button" className="btn btn-primary mt-5" onClick={start}>
-                        <RotateCcw size={18} />
-                        Play again
-                      </button>
+                      <div className="mt-5 flex flex-wrap justify-center gap-2">
+                        <button type="button" className="btn btn-primary" onClick={start}>
+                          <RotateCcw size={18} />
+                          Main lagi
+                        </button>
+                        <button type="button" className="btn btn-cream" onClick={() => document.getElementById("christmas")?.scrollIntoView({ behavior: "smooth" })}>
+                          Lanjut ke Berkat Natal
+                        </button>
+                      </div>
                     </motion.div>
                   </div>
                 )}
@@ -336,7 +364,7 @@ export default function BalloonGame() {
             </div>
 
             <p className="mt-4 text-center font-label text-xs leading-relaxed text-forest/50">
-              Touch-friendly by design. No hover, no keyboard, no stress — just one happy thumb.
+              Cukup pakai satu jempol. Tekan balonnya, dengar bunyi pop, lalu lanjut ke bagian berikutnya.
             </p>
           </div>
         </Reveal>

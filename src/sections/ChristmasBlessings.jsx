@@ -134,35 +134,44 @@ function ChristmasScene() {
         </g>
       </svg>
 
-      {/* birthday girl silhouette */}
+      {/* Jesus figure with a softly illuminated face and robe */}
       <svg
-        viewBox="0 0 120 230"
-        className="absolute bottom-[12%] right-[8%] h-[38%]"
-        aria-hidden="true"
+        viewBox="0 0 160 270"
+        className="absolute bottom-[10%] right-[5%] h-[43%] drop-shadow-[0_0_24px_rgba(255,226,157,.55)]"
+        role="img"
+        aria-label="Ilustrasi Yesus dengan wajah bercahaya"
       >
-        <ellipse cx="60" cy="222" rx="34" ry="5" fill="#000" opacity=".3" />
-        <path
-          d="M36 48c0-19 11-31 28-31s28 12 28 31c0 20-7 34-7 52H43c0-18-7-32-7-52Z"
-          fill="#09130f"
-        />
-        <circle cx="64" cy="48" r="17" fill="#101f18" />
-        <path d="M45 98c0-11 8-19 19-19s19 8 19 19l7 82H38l7-82Z" fill="#09130f" />
-        <path
-          d="M45 104c-7 17-9 34-7 48M83 104c7 17 9 34 7 48"
-          stroke="#09130f"
-          strokeWidth="9"
-          strokeLinecap="round"
-          fill="none"
-        />
-        <path d="M54 180v34M74 180v34" stroke="#09130f" strokeWidth="8" strokeLinecap="round" />
-        <path
-          d="M82 40c6 12 8 26 6 40"
-          stroke="#FFD9A0"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          opacity=".55"
-          fill="none"
-        />
+        <defs>
+          <radialGradient id="jesus-face-light">
+            <stop offset="0%" stopColor="#FFF9DF" />
+            <stop offset="72%" stopColor="#F8DDAA" />
+            <stop offset="100%" stopColor="#D6A86B" />
+          </radialGradient>
+          <linearGradient id="jesus-robe" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stopColor="#FFF8E7" />
+            <stop offset="100%" stopColor="#D9E6D2" />
+          </linearGradient>
+        </defs>
+        <circle cx="79" cy="48" r="43" fill="#FFE6A8" opacity=".18" />
+        <circle cx="79" cy="48" r="31" fill="none" stroke="#FFE8B7" strokeWidth="2" opacity=".8" />
+        {Array.from({ length: 12 }, (_, i) => {
+          const angle = (i / 12) * Math.PI * 2
+          const x1 = 79 + Math.cos(angle) * 38
+          const y1 = 48 + Math.sin(angle) * 38
+          const x2 = 79 + Math.cos(angle) * 48
+          const y2 = 48 + Math.sin(angle) * 48
+          return <path key={i} d={`M${x1} ${y1} L${x2} ${y2}`} stroke="#FFE8B7" strokeWidth="2" strokeLinecap="round" opacity=".75" />
+        })}
+        <path d="M62 72 Q43 91 39 122 L23 244 Q79 264 137 244 L119 122 Q115 91 96 72Z" fill="url(#jesus-robe)" stroke="#FFF4DC" strokeOpacity=".5" />
+        <path d="M58 93 Q79 118 100 93 L91 244 L67 244Z" fill="#E9D5B2" opacity=".42" />
+        <path d="M52 35 Q51 4 80 5 Q110 7 108 42 L103 76 Q95 91 80 91 Q63 90 55 74Z" fill="#4B3027" />
+        <ellipse cx="80" cy="49" rx="23" ry="29" fill="url(#jesus-face-light)" />
+        <path d="M57 46 Q58 18 80 17 Q101 18 103 46 Q91 31 80 32 Q67 31 57 46Z" fill="#5A392D" />
+        <path d="M61 59 Q80 71 99 59 Q97 88 80 91 Q63 86 61 59Z" fill="#76503D" opacity=".88" />
+        <path d="M70 49h5M85 49h5" stroke="#75513B" strokeWidth="2" strokeLinecap="round" />
+        <path d="M75 62 Q80 65 85 62" stroke="#9B6249" strokeWidth="1.7" fill="none" strokeLinecap="round" />
+        <path d="M42 111 Q25 126 30 157 L49 164 L64 127M118 111 Q135 126 130 157 L111 164 L96 127" fill="url(#jesus-robe)" stroke="#FFF4DC" strokeOpacity=".55" />
+        <path d="M69 95 L80 117 L91 95" fill="none" stroke="#C9B38F" strokeWidth="2" opacity=".75" />
       </svg>
 
       {/* bottom label */}

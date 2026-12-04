@@ -23,7 +23,7 @@ function PosterPlaceholder({ compact = false }) {
       </p>
       <p className="mt-1 font-display text-2xl text-forest">Gress</p>
       <p className="mt-2 font-label text-[0.62rem] uppercase tracking-[0.2em] text-forest/60">
-        Happy Birthday
+        Selamat Ulang Tahun
       </p>
 
       <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-forest/10 px-3 py-1 font-label text-[0.58rem] uppercase tracking-[0.16em] text-forest/55">
